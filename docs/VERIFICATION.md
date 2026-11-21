@@ -29,4 +29,8 @@ Newman is an isolated temporary verification tool outside the delivered app beca
 
 ## Limits
 
-The final-project PDF has not been directly reviewed. No GitHub push, recorded video, frontend, real SMS/email transport or production deployment is claimed. phpMyAdmin's GUI was not used; its import SQL was executed and verified directly in MySQL. Tests do not constitute a full security audit or load test. TLS was tested using a short-lived test CA trusted explicitly by the test client; the default delivered development server still uses loopback HTTP.
+The final-project PDF has not been directly reviewed. No GitHub push, recorded video, real SMS/email transport or production deployment is claimed. phpMyAdmin's GUI was not used; its import SQL was executed and verified directly in MySQL. Tests do not constitute a full security audit or load test. TLS was tested using a short-lived test CA trusted explicitly by the test client; the default delivered development server still uses loopback HTTP.
+
+## Frontend continuation
+
+The React/Vite frontend is now implemented. See FRONTEND.md, frontend-verification.json and frontend-smoke-results.json for browser workflows and 35 read-only integration checks. The backend and frontend compile, and all six backend unit tests pass.

@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-21T12:38:58.673Z",
+  "checks": 25,
+  "results": [
+    "POST /auth/login: 200",
+    "POST /auth/login: 200",
+    "POST /auth/login: 200",
+    "POST /auth/login: 200",
+    "POST /auth/login: 401",
+    "GET /patients: 401",
+    "GET /patients: 403",
+    "GET /medical-records: 403",
+    "GET /medical-records: 403",
+    "GET /notifications: 403",
+    "GET /patients/1: 403",
+    "GET /patients?limit=100: 200",
+    "GET /doctors?limit=100: 200",
+    "DELETE /doctors/13: 204",
+    "GET /medical-records: 200",
+    "GET /appointments/29: 200",
+    "PATCH /medical-records/16: 409",
+    "GET /notifications: 200",
+    "POST /appointments: 201",
+    "POST /medical-records: 201",
+    "DELETE /medical-records/17: 204",
+    "PATCH /appointments/30: 200",
+    "DELETE /appointments/30: 204",
+    "DELETE /notifications/36: 204",
+    "MySQL persisted browser medical record verified"
+  ]
+}

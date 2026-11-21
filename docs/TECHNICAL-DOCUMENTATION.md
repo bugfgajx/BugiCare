@@ -139,7 +139,7 @@ A dependency audit after fixes found zero vulnerabilities in the delivered depen
 
 ## 9. Conclusion
 
-BugiCare demonstrates a working NestJS-to-MySQL backend integration with modular request handling, relational constraints, authenticated access and tested clinic workflows. The emphasis is backend correctness and explainable code. The project has no frontend, paid SMS integration, GitHub publication or recorded video. Those items are not misrepresented as completed.
+BugiCare demonstrates a working NestJS-to-MySQL backend integration with modular request handling, relational constraints, authenticated access and tested clinic workflows. The emphasis is backend correctness and explainable code. The project now includes a simple React/Vite frontend (see FRONTEND.md). It has no paid SMS integration, GitHub publication or recorded video. Those items are not misrepresented as completed.
 
 Future work includes directly checking the separate final-project PDF, password and MFA recovery, email verification, provider availability and appointment durations, an audited clinical-amendment workflow and deployment controls. Real healthcare data should not be used in this coursework prototype.
 

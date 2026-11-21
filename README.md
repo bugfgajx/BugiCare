@@ -2,7 +2,7 @@
 
 Patient Appointment and Record Management Information System for ITEC 116.
 
-NestJS, TypeScript, TypeORM, MySQL, JWT, bcrypt, class-validator and Postman. **35 application endpoints** under `/api/v1`, plus Swagger. No frontend or SMS subscription is needed.
+NestJS, TypeScript, TypeORM, MySQL, JWT, bcrypt, class-validator and Postman. **35 application endpoints** under `/api/v1`, plus Swagger. A simple React/Vite frontend is included. No SMS subscription is needed. See [frontend startup and demo guide](docs/FRONTEND.md).
 
 ## Verified delivery
 

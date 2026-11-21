@@ -8,9 +8,11 @@ import {AppModule} from './app.module';
 import {ApiErrorFilter} from './common/filters/api-error.filter';
 import {jwtSecret} from './config/environment';
 import {httpsOptions} from './config/https';
+import {corsOptions} from './config/cors';
 async function bootstrap() {
  jwtSecret();
  const app=await NestFactory.create(AppModule,{httpsOptions:httpsOptions()});
+ app.enableCors(corsOptions());
  app.use(helmet());app.setGlobalPrefix('api/v1');
  app.useGlobalPipes(new ValidationPipe({transform:true,whitelist:true,forbidNonWhitelisted:true}));
  app.useGlobalFilters(new ApiErrorFilter());app.enableShutdownHooks();

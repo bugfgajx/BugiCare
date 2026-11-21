@@ -21,4 +21,6 @@ Five original domain tables, their field types/lengths, seven relationships, the
 
 Gender uses Male/Female/Other within the original VARCHAR(10); clinic-local appointment times are exact minute slots. Contact email and login email are independent. Dates are validated and birth dates cannot be in the future. Passwords are 12–72 ASCII characters with upper/lowercase and a digit, hashed with bcrypt cost 12. Login/register/public patient creation allow 10 requests per IP per route per minute; MFA endpoints allow 5.
 
-No password recovery, lost-authenticator reset, real SMS/email transport, duration-based scheduling, clinical amendment audit trail, frontend or production deployment is claimed. The original final brief explicitly prioritizes backend correctness and permits database-backed notifications.
+No password recovery, lost-authenticator reset, real SMS/email transport, duration-based scheduling, clinical amendment audit trail or production deployment is claimed. The original final brief explicitly prioritizes backend correctness and permits database-backed notifications.
+
+The React/Vite frontend now uses these existing API contracts; see FRONTEND.md.
