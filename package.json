@@ -13,7 +13,10 @@
     "db:migrate": "ts-node database/migrate.ts",
     "db:seed": "ts-node database/seed.ts",
     "test": "node --test test/*.test.cjs",
-    "test:e2e": "node test/e2e.cjs"
+    "test:e2e": "node test/e2e.cjs",
+    "test:permissions": "node test/lab-permissions.e2e.cjs",
+    "test:mfa": "node test/mfa.e2e.cjs",
+    "test:https": "node test/https.e2e.cjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
@@ -29,6 +32,7 @@
     "dotenv": "^16.6.1",
     "helmet": "^8.1.0",
     "mysql2": "^3.14.0",
+    "otpauth": "^9.6.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "typeorm": "^0.3.28"

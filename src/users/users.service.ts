@@ -11,7 +11,7 @@ export class UsersService {
  constructor(private db:DataSource) {}
  async list(q:PageDto) {const [data,total]=await this.db.getRepository(UserAccount).findAndCount({skip:(q.page-1)*q.limit,take:q.limit,order:{userId:'ASC'}});return {data,total,page:q.page,limit:q.limit};}
  async create(dto:StaffDto) {
-  if((dto.role==='Doctor')!==!!dto.doctorId) throw new BadRequestException('Only Doctor accounts require a doctorId.');
+  if((dto.role==='Dentist')!==!!dto.doctorId) throw new BadRequestException('Only Dentist accounts require a doctorId.');
   if(dto.doctorId && !await this.db.getRepository(Doctor).existsBy({doctorId:dto.doctorId})) throw new NotFoundException('Doctor not found.');
   const user=await this.db.getRepository(UserAccount).save({email:dto.email.toLowerCase(),passwordHash:await bcrypt.hash(dto.password,12),role:dto.role,isActive:true,patientId:null,doctorId:dto.doctorId || null});
   const {passwordHash,...safe}=user;return safe;

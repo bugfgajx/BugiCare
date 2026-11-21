@@ -5,7 +5,7 @@ import {MinLength} from 'class-validator';
 export class StaffDto {
  @ApiProperty({type:String}) @IsEmail() @MaxLength(100) email:string;
  @ApiProperty({type:String}) @IsString() @MinLength(12) @MaxLength(72) @Matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[\x20-\x7E]+$/) password:string;
- @ApiProperty({type:String}) @IsIn(['Receptionist','Doctor','Admin']) role:string;
+ @ApiProperty({type:String}) @IsIn(['Receptionist','Dentist','Admin']) role:string;
  @ApiPropertyOptional({type:Number}) @IsOptional() @IsInt() @Min(1) doctorId:number;
 }
 export class UpdateUserDto { @ApiProperty({type:Boolean}) @IsBoolean() isActive:boolean; }

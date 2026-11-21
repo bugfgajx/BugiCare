@@ -15,7 +15,7 @@ export class AppointmentsService {
  async list(q:AppointmentQueryDto,u:Actor) {
   const where:any={};if(q.status) where.status=q.status;
   if(u.role===Role.Patient) where.patientId=u.patientId;
-  if(u.role===Role.Doctor) where.doctorId=u.doctorId;
+  if(u.role===Role.Dentist) where.doctorId=u.doctorId;
   const [data,total]=await this.db.getRepository(Appointment).findAndCount({where,skip:(q.page-1)*q.limit,take:q.limit,order:{appointmentDate:'ASC',appointmentTime:'ASC',appointmentId:'ASC'}});
   return {data,total,page:q.page,limit:q.limit};
  }
@@ -24,7 +24,7 @@ export class AppointmentsService {
   if(!row) throw new NotFoundException('Appointment not found.');
   ownPatient(u,row.patientId);ownDoctor(u,row.doctorId);return row;
  }
- private notify(manager:EntityManager,row:Appointment,message:string) {return manager.save(Notification,manager.create(Notification,{patientId:row.patientId,appointmentId:row.appointmentId,message,notificationType:'Appointment',sentDate:new Date(),status:'Unread'}));}
+ private notify(manager:EntityManager,row:Appointment,message:string) {return manager.save(Notification,manager.create(Notification,{patientId:row.patientId,appointmentId:row.appointmentId,message,notificationType:'InApp',sentDate:new Date(),status:'Sent',isRead:false}));}
  async create(dto:AppointmentDto,u:Actor) {
   ownPatient(u,dto.patientId);
   return this.db.transaction(async m=>{

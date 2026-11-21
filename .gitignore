@@ -5,5 +5,8 @@ dist/
 !.env.example
 *.log
 coverage/
+certs/
+*.key
+*.pem
 postman/*.private.json
 database/*private*

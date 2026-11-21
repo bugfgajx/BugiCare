@@ -12,6 +12,7 @@ export class Notification {
  @Column({ name:'Message', type:'varchar', length:255 }) message: string;
  @Column({ name:'NotificationType', type:'varchar', length:20 }) notificationType: string;
  @Column({ name:'SentDate', type:'datetime' }) sentDate: Date;
+ @Column({name:'IsRead',type:'boolean',default:false}) isRead:boolean;
  @Column({ name:'Status', type:'varchar', length:20 }) status: string;
  @ManyToOne(() => Patient, p => p.notifications, {onDelete:'RESTRICT'}) @JoinColumn({name:'PatientID'}) patient: Relation<Patient>;
  @ManyToOne(() => Appointment, a => a.notifications, {onDelete:'RESTRICT'}) @JoinColumn({name:'AppointmentID'}) appointment: Relation<Appointment>;

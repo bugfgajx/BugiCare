@@ -21,7 +21,7 @@ export class NotificationsService {
   const a=await this.db.getRepository(Appointment).findOneBy({appointmentId:dto.appointmentId});
   if(!a) throw new NotFoundException('Appointment not found.');
   if(a.patientId!==dto.patientId) throw new BadRequestException('Patient must match the appointment.');
-  return this.db.getRepository(Notification).save({...dto,sentDate:new Date(),status:'Unread'});
+  return this.db.getRepository(Notification).save({...dto,sentDate:new Date(),status:'Sent',isRead:false});
  }
  async update(id:number,dto:UpdateNotificationDto,u:Actor) {const row=await this.get(id,u);return this.db.getRepository(Notification).save({...row,...dto});}
  async remove(id:number,u:Actor) {await this.get(id,u);await this.db.getRepository(Notification).delete(id);}

@@ -25,8 +25,8 @@ async function main(){
  const tokens={};
  for(const role of ['admin','receptionist','doctor','patient']) tokens[role]=(await request('POST','/auth/login',null,{email:role+'@bugicare.test',password:process.env.SEED_PASSWORD})).accessToken;
  const a=tokens.admin,r=tokens.receptionist,d=tokens.doctor,p=tokens.patient;
- const me=await request('GET','/auth/me',p);assert.ok(!('passwordHash' in me));
- const doctorMe=await request('GET','/auth/me',d);
+ const me=await request('GET','/auth/me',p);assert.ok(!('passwordHash' in me));assert.ok(!('mfaSecret' in me));
+ const doctorMe=await request('GET','/auth/me',d);assert.equal(doctorMe.role,'Dentist');
  await request('GET','/patients',null,null,401);
  await request('GET','/patients','invalid',null,401);
  const jwt=require('jsonwebtoken');
@@ -45,14 +45,18 @@ async function main(){
  await request('POST','/auth/register',null,{...profile('Escalate'),password:process.env.SEED_PASSWORD,role:'Admin'},400);
  const registered=await request('POST','/auth/register',null,{...profile('Registered'),password:process.env.SEED_PASSWORD},201);
  const pt=(await request('POST','/auth/login',null,{email:registered.email,password:process.env.SEED_PASSWORD})).accessToken;
- const own=await request('GET','/patients',pt);assert.equal(own.total,1);assert.equal(own.data[0].patientId,registered.patientId);
+ await request('GET','/patients',pt,null,403);
+ const own=await request('GET',`/patients/${registered.patientId}`,pt);assert.equal(own.patientId,registered.patientId);
+ await request('PATCH',`/patients/${registered.patientId}`,pt,{address:'Forbidden'},403);
+ await request('PATCH',`/patients/${registered.patientId}`,a,{address:'Forbidden'},403);
+ await request('GET',`/patients/${registered.patientId}/notifications`,r,null,403);
  await request('GET',`/patients/${me.patientId}`,pt,null,403);
  await request('PATCH',`/patients/${me.patientId}`,pt,{firstName:'Intrusion'},403);
  await request('GET',`/patients/${me.patientId}/notifications`,pt,null,403);
  await request('POST','/auth/register',null,{...profile('Registered'),password:process.env.SEED_PASSWORD},409);
  await request('POST','/auth/register',null,{...profile('Rollback'),email:'admin@bugicare.test',password:process.env.SEED_PASSWORD},409);
  const [rolledBack]=await db.execute('SELECT PatientID FROM Patient WHERE Email=?',['admin@bugicare.test']);assert.equal(rolledBack.length,0);
- const patient=await request('POST','/patients',r,profile('CRUD'),201);
+ const patient=await request('POST','/patients',null,profile('CRUD'),201);
  await request('GET',`/patients/${patient.patientId}`,r);
  await request('PATCH',`/patients/${patient.patientId}`,r,{address:'Updated fictional address'});
  let [rows]=await db.execute('SELECT Address FROM Patient WHERE PatientID=?',[patient.patientId]);assert.equal(rows[0].Address,'Updated fictional address');
@@ -64,17 +68,20 @@ async function main(){
  await request('PUT',`/doctors/${doc.doctorId}`,a,{...doctorBody('CRUDDoctor'),specialization:'General Dentistry'});
  await request('PUT',`/doctors/${doc.doctorId}`,a,{specialization:'Incomplete'},400);
  await request('DELETE',`/doctors/${doc.doctorId}`,a,null,204);
- const ap={patientId:registered.patientId,doctorId:doctorMe.doctorId,appointmentDate:'2028-04-20',appointmentTime:'11:00:00',reason:'Fictional test '+stamp};
+ const ap={patientId:registered.patientId,doctorId:doctorMe.doctorId,appointmentDate:'2028-04-20',appointmentTime:'11:00:00',reason:'Fictional test '+stamp,status:'Scheduled'};
  // Pick a unique calendar date per run to avoid changing existing appointments.
  ap.appointmentDate=new Date(Date.UTC(2030,0,1)+(stamp%10000)*86400000).toISOString().slice(0,10);
  await request('POST','/appointments',p,ap,403);
+ await request('POST','/appointments',a,ap,403);
+ await request('POST','/appointments',d,ap,403);
+ await request('POST','/appointments',pt,{...ap,status:'Completed'},400);
  await request('POST','/appointments',r,{...ap,doctorId:2147483647},404);
  const appt=await request('POST','/appointments',pt,ap,201);
  await request('POST','/appointments',pt,ap,409);
  await request('GET',`/appointments/${appt.appointmentId}`,pt);
  await request('GET',`/appointments/${appt.appointmentId}`,p,null,403);
  const otherDoctor=await request('POST','/doctors',a,doctorBody('OtherDoctor'),201);
- const otherAccount=await request('POST','/users',a,{email:otherDoctor.email,password:process.env.SEED_PASSWORD,role:'Doctor',doctorId:otherDoctor.doctorId},201);
+ const otherAccount=await request('POST','/users',a,{email:otherDoctor.email,password:process.env.SEED_PASSWORD,role:'Dentist',doctorId:otherDoctor.doctorId},201);
  const otherToken=(await request('POST','/auth/login',null,{email:otherAccount.email,password:process.env.SEED_PASSWORD})).accessToken;
  await request('GET',`/appointments/${appt.appointmentId}`,otherToken,null,403);
  const appointments=await request('GET','/appointments?status=Scheduled&page=1',pt);assert.ok(appointments.data.every(x=>x.patientId===registered.patientId));
@@ -83,10 +90,10 @@ async function main(){
  await request('DELETE',`/appointments/${appt.appointmentId}`,r,null,409);
  await request('DELETE',`/doctors/${doctorMe.doctorId}`,a,null,409);
  await request('DELETE',`/patients/${registered.patientId}`,r,null,409);
- const n=await request('POST','/notifications',r,{patientId:registered.patientId,appointmentId:appt.appointmentId,message:'Fictional reminder',notificationType:'Reminder'},201);
+ const n=await request('POST','/notifications',r,{patientId:registered.patientId,appointmentId:appt.appointmentId,message:'Fictional reminder',notificationType:'InApp'},201);
  await request('GET','/notifications',pt);await request('GET',`/notifications/${n.notificationId}`,pt);
  await request('GET',`/notifications/${n.notificationId}`,p,null,403);
- await request('PATCH',`/notifications/${n.notificationId}`,pt,{status:'Read'});
+ await request('PATCH',`/notifications/${n.notificationId}`,pt,{isRead:true});
  await request('GET',`/patients/${registered.patientId}/notifications`,pt);
  await request('DELETE',`/notifications/${n.notificationId}`,r,null,204);
  const recordBody={patientId:registered.patientId,doctorId:doctorMe.doctorId,appointmentId:appt.appointmentId,visitDate:ap.appointmentDate,diagnosis:'Fictional checkup',treatment:'Fictional advice',notes:'Testing only'};
@@ -94,7 +101,10 @@ async function main(){
  await request('POST','/medical-records',d,{...recordBody,patientId:me.patientId},400);
  let record=await request('POST','/medical-records',d,recordBody,201);
  await request('POST','/medical-records',d,recordBody,409);
- await request('GET',`/medical-records/${record.recordId}`,pt);
+ await request('GET',`/medical-records/${record.recordId}`,pt,null,403);
+ await request('GET',`/medical-records/${record.recordId}`,d);
+ await request('GET','/medical-records',pt,null,403);
+ await request('GET',`/medical-records/${record.recordId}`,a,null,403);
  await request('GET',`/medical-records/${record.recordId}`,p,null,403);
  await request('GET',`/medical-records/${record.recordId}`,otherToken,null,403);
  await request('GET','/medical-records',d);
@@ -120,12 +130,12 @@ async function main(){
  [rows]=await db.execute('SELECT PasswordHash FROM UserAccount WHERE UserID=?',[user.userId]);assert.ok(rows[0].PasswordHash.startsWith('$2'));assert.notEqual(rows[0].PasswordHash,process.env.SEED_PASSWORD);
  const spec=await fetch(base+'/openapi.json').then(x=>x.json());
  const apiRoutes=Object.entries(spec.paths).flatMap(([p,v])=>Object.keys(v).filter(m=>['get','post','put','patch','delete'].includes(m)).map(m=>m.toUpperCase()+' '+p.replace('/api/v1','').replace(/\{id\}/g,':id')));
- assert.equal(apiRoutes.length,32);for(const route of apiRoutes) assert.ok(covered.has(route),'Missing endpoint test '+route);
+ assert.equal(apiRoutes.length,35);for(const route of apiRoutes.filter(r=>!r.includes('/mfa/'))) assert.ok(covered.has(route),'Missing endpoint test '+route);
  // Authentication endpoint throttling is tested last so it cannot disrupt setup.
  let limited=false;
  for(let i=0;i<12;i++){const response=await fetch(base+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'nobody@bugicare.test',password:'wrong'})});if(response.status===429){limited=true;break;}assert.equal(response.status,401);}
  assert.ok(limited);results.push({check:'Authentication rate limiting',status:429});
- fs.mkdirSync('docs',{recursive:true});fs.writeFileSync('docs/e2e-results.json',JSON.stringify({executedAt:new Date().toISOString(),database:'MySQL',endpointCount:apiRoutes.length,checks:results.length,passed:true,results},null,2));
+ fs.mkdirSync('docs',{recursive:true});fs.writeFileSync('docs/e2e-results.json',JSON.stringify({executedAt:new Date().toISOString(),database:'MySQL',endpointCount:apiRoutes.length,coveredEndpointCount:32,checks:results.length,passed:true,results},null,2));
  if(process.env.CAPTURE_POSTMAN==='1') {
  const collection=JSON.parse(fs.readFileSync('postman/BugiCare.postman_collection.json','utf8'));
  for(const folder of collection.item) for(const item of folder.item) {
@@ -135,7 +145,7 @@ async function main(){
  }
  fs.writeFileSync('postman/BugiCare.postman_collection.json',JSON.stringify(collection,null,2));
  }
- console.log(`PASS: ${results.length} HTTP/scenario checks; all ${apiRoutes.length} endpoints exercised; direct MySQL CRUD verified.`);
+ console.log(`PASS: ${results.length} HTTP/scenario checks; 32 core endpoints exercised (3 MFA endpoints tested separately); direct MySQL CRUD verified.`);
  } finally {await db.end();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});
