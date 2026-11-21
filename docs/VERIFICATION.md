@@ -1,36 +1,32 @@
-# Verification report
+# Verification after lab alignment
 
-Verified locally on 21 November 2026, Asia/Shanghai. Results are actual executions, not proposed tests.
+Actual local execution on 21 November 2026, Asia/Shanghai. Source: student-confirmed submitted Labs 03–06.
 
 | Check | Result |
 | --- | --- |
-| Dependency installation | Passed; committed package-lock.json |
-| TypeScript build | Passed |
-| NestJS startup | Passed on 127.0.0.1:3000 |
-| Database | Real MySQL Community Server 8.4.13 on 127.0.0.1:3307 |
-| Migration and seed | Passed; rerun migration no-op, seed skips existing accounts |
-| Automated API scenarios | 87 passed; every one of 32 application endpoints covered |
-| Direct SQL persistence | Created/updated/deleted patient rows checked through mysql2 |
-| Policy/validation tests | 6 passed |
-| Postman execution | 45 requests, 50 assertions; zero failures |
-| Dependency audit after fixes | Zero vulnerabilities in installed project dependency tree |
+| TypeScript compilation / Nest startup | Passed |
+| Existing-data migration | All six table row counts unchanged; password hashes unchanged; Doctor roles converted to Dentist; rerun no-op |
+| Fresh database migrations | Both migrations passed |
+| SQL import | Independent final schema import matches migrated column definitions |
+| Core API tests | 97 HTTP/scenario checks; 32 core endpoints |
+| Lab 06 permissions | 50 HTTP checks: all 10 original routes across Public/Admin/Receptionist/Dentist/Patient |
+| MFA | 21 HTTP checks covering all 3 new routes, encrypted secret storage, code replay rejection and token revocation |
+| HTTPS | 4 checks with certificate validation enabled, including production startup rejection without TLS |
+| Unit tests | 6 passed |
+| Postman | 54 requests / 59 assertions / zero failures |
 
-## Executed security and integrity scenarios
+## Evidence
 
-Missing/invalid/expired tokens return 401. Patient role cannot administer staff or doctors. Receptionists cannot access clinical records. Patients cannot read/update another patient's profile or read their appointments, records or notifications. A second doctor cannot read another doctor's assigned appointment/record. Account deactivation invalidates an already-issued token. Passwords are bcrypt hashes and absent from normal API responses. Unknown body properties, invalid dates, null required fields and out-of-range pagination are rejected.
+- e2e-results.json, lab-permissions-results.json, mfa-results.json, https-results.json
+- migration-results.json, schema-results.json, postman-results.json
+- dependency-audit.json (audit snapshot for the delivered dependency tree)
 
-Concurrent same-slot appointment inserts produced one 201 and one 409. Duplicate emails and duplicate appointment records produce 409. Invalid references produce 404. A registration collision in UserAccount rolled back its new Patient row. Referenced patient/doctor deletion returns 409. Completed medical records reject edits/deletion. Appointment and reminder changes use database transactions.
+Core checks include ownership/assignment restrictions, missing/invalid/expired tokens, account deactivation, validation, real MySQL CRUD persistence, concurrent booking, registration rollback, unique record linkage and completed-history protection. The permission matrix confirms that Admin cannot book appointments or edit patient profiles and Patient cannot list patients or access medical records.
 
-## Evidence and reproduction
+Run npm run build and npm test; start the API; run npm run test:e2e, npm run test:permissions and npm run test:mfa in separate login-limit windows (wait 60 seconds between suites). test:https uses a separate port and requires the test certificate environment variables described in SECURITY-SETUP.md. The first rapid Postman rerun hit the real login rate limit; a rerun after the window passed with no failures. Rate limits were not disabled.
 
-- `e2e-results.json`: timestamped HTTP outcomes and scenario count; no credentials/tokens.
-- `postman-results.json`: executed collection counts and failures.
-- `dependency-audit.json`: audit snapshot after fixes.
-- `npm run build`, `npm test`, `npm run test:e2e` reproduce checks.
-- Import collection/environment into Postman, configure demoPassword and run all folders in order.
+Newman is an isolated temporary verification tool outside the delivered app because its own dependencies have audit findings. Use Postman's Collection Runner for the presentation.
 
-Newman 6.2.3 was used as a temporary verification tool. Its dependency tree had audit findings, so it was removed from the delivered application's dependencies. A patched glob override resolves TypeORM 0.3's indirect audit findings; real MySQL tests passed after the update.
+## Limits
 
-## Not claimed or not tested
-
-No actual submitted Lab 03–06 or standalone final-guideline comparison was possible because those files were missing. No GitHub push, video recording, frontend, real SMS delivery or production deployment was performed. phpMyAdmin GUI import was not clicked through; the same SQL schema is supplied for import and is separately checked through MySQL. Testing is representative automated coverage, not a formal security audit or load test. Dependency-audit results describe the verification date, not a permanent guarantee.
+The final-project PDF has not been directly reviewed. No GitHub push, recorded video, frontend, real SMS/email transport or production deployment is claimed. phpMyAdmin's GUI was not used; its import SQL was executed and verified directly in MySQL. Tests do not constitute a full security audit or load test. TLS was tested using a short-lived test CA trusted explicitly by the test client; the default delivered development server still uses loopback HTTP.

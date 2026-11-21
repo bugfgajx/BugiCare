@@ -15,8 +15,8 @@ Open MySQL Workbench, MySQL CLI or phpMyAdmin connected to the same server/datab
 5. Run Patients CRUD: POST 201, GET 200, PATCH address 200, GET updated value 200, DELETE 204, final GET 404.
 6. Between create/update/delete steps, SELECT the returned patient ID in MySQL to demonstrate persistence.
 7. Create an appointment, then duplicate the slot to demonstrate 409. Explain the database uniqueness rule.
-8. As the assigned doctor, create/edit a draft record. Read it as the owning patient. Show that Receptionist cannot read clinical records.
-9. The collection deletes its draft before cancelling/deleting its appointment. Separately demonstrate history retention: create another appointment and record, complete it as Doctor, then attempt record editing/deletion and show 409.
+8. As the assigned Dentist, create/edit/read a draft record. Show that both Patient and Receptionist receive 403 for clinical records.
+9. The collection deletes its draft before cancelling/deleting its appointment. Separately demonstrate history retention: create another appointment and record, complete it as Dentist, then attempt record editing/deletion and show 409.
 10. Show no JWT -> 401; wrong role or another patient's ID -> 403; malformed input -> 400.
 11. Trace one request through the code files below.
 
@@ -62,9 +62,9 @@ POST `/api/v1/patients` first passes AccessGuard: verify JWT, load active accoun
 
 **4:00–5:00 Scheduling:** Book an appointment and repeat the same slot. “The 409 comes from a database uniqueness constraint that also works under concurrent requests.”
 
-**5:00–6:00 Records:** Use Doctor to create a draft record. Show Receptionist receives 403. Explain draft changes and completed-history protection.
+**5:00–6:00 Records:** Use Dentist to create a draft record. Show Receptionist receives 403. Explain draft changes and completed-history protection.
 
-**6:00–7:00 Security:** Demonstrate missing JWT, wrong role, cross-patient access and invalid input. Explain authentication versus authorization and 401 versus 403.
+**6:00–7:00 Security:** Demonstrate missing JWT, wrong role, cross-patient access and invalid input. Show the exact Lab 06 matrix in LAB-ALIGNMENT.md. Explain authentication versus authorization and 401 versus 403.
 
 **7:00–8:00 Code/conclusion:** Trace one request in the controller/service/repository. State verified results and limitations. GitHub/video links remain placeholders until published.
 
@@ -83,6 +83,10 @@ POST `/api/v1/patients` first passes AccessGuard: verify JWT, load active accoun
 
 Allow 2–3 minutes for questions to fill a 15-minute slot.
 
+## Optional Lab 06 security demonstration
+
+Follow SECURITY-SETUP.md to show authenticator enrollment, login requiring otp, and rejection of a reused code. Use a disposable account. HTTPS can be demonstrated with a trusted local certificate and Postman certificate verification enabled. Do not display the enrollment secret or encryption key in the video.
+
 ## Likely questions
 
 **Why UserAccount?** Staff need credentials without being patients. Credentials should be separate from patient contact profiles.
@@ -97,4 +101,4 @@ Allow 2–3 minutes for questions to fill a 15-minute slot.
 
 **How are injection attacks reduced?** TypeORM binds data as parameters; validation limits accepted fields. User values are not concatenated into SQL.
 
-**What is missing?** Exact lab reconciliation, password reset, real SMS, appointment duration and a production clinical audit trail. All sample data is fictional.
+**What is missing?** The separate final-project PDF review, password/MFA recovery, real SMS, appointment duration and a production clinical audit trail. All sample data is fictional.

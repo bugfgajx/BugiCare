@@ -1,0 +1,10 @@
+{
+  "executedAt": "2026-11-21T11:55:27.298Z",
+  "passed": true,
+  "checks": 4,
+  "certificateValidation": true,
+  "productionHttpRejected": true,
+  "httpsOpenApi": 200,
+  "httpsProtectedWithoutToken": 401,
+  "httpsLogin": 200
+}

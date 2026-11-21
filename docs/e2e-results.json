@@ -1,8 +1,9 @@
 {
-  "executedAt": "2026-11-21T11:37:26.194Z",
+  "executedAt": "2026-11-21T11:51:10.613Z",
   "database": "MySQL",
-  "endpointCount": 32,
-  "checks": 87,
+  "endpointCount": 35,
+  "coveredEndpointCount": 32,
+  "checks": 97,
   "passed": true,
   "results": [
     {
@@ -118,7 +119,27 @@
     {
       "method": "GET",
       "path": "/patients",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/patients/15",
       "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/15",
+      "status": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/15",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/patients/15/notifications",
+      "status": 403
     },
     {
       "method": "GET",
@@ -152,22 +173,22 @@
     },
     {
       "method": "GET",
-      "path": "/patients/14",
+      "path": "/patients/18",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "/patients/14",
+      "path": "/patients/18",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "/patients/14",
+      "path": "/patients/18",
       "status": 400
     },
     {
       "method": "DELETE",
-      "path": "/patients/14",
+      "path": "/patients/18",
       "status": 204
     },
     {
@@ -182,28 +203,43 @@
     },
     {
       "method": "GET",
-      "path": "/doctors/6",
+      "path": "/doctors/8",
       "status": 200
     },
     {
       "method": "PUT",
-      "path": "/doctors/6",
+      "path": "/doctors/8",
       "status": 200
     },
     {
       "method": "PUT",
-      "path": "/doctors/6",
+      "path": "/doctors/8",
       "status": 400
     },
     {
       "method": "DELETE",
-      "path": "/doctors/6",
+      "path": "/doctors/8",
       "status": 204
     },
     {
       "method": "POST",
       "path": "/appointments",
       "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "status": 400
     },
     {
       "method": "POST",
@@ -222,12 +258,12 @@
     },
     {
       "method": "GET",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 403
     },
     {
@@ -247,7 +283,7 @@
     },
     {
       "method": "GET",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 403
     },
     {
@@ -257,17 +293,17 @@
     },
     {
       "method": "PATCH",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 403
     },
     {
       "method": "PATCH",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 409
     },
     {
       "method": "DELETE",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 409
     },
     {
@@ -277,7 +313,7 @@
     },
     {
       "method": "DELETE",
-      "path": "/patients/11",
+      "path": "/patients/15",
       "status": 409
     },
     {
@@ -292,27 +328,27 @@
     },
     {
       "method": "GET",
-      "path": "/notifications/18",
+      "path": "/notifications/24",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "/notifications/18",
+      "path": "/notifications/24",
       "status": 403
     },
     {
       "method": "PATCH",
-      "path": "/notifications/18",
+      "path": "/notifications/24",
       "status": 200
     },
     {
       "method": "GET",
-      "path": "/patients/11/notifications",
+      "path": "/patients/15/notifications",
       "status": 200
     },
     {
       "method": "DELETE",
-      "path": "/notifications/18",
+      "path": "/notifications/24",
       "status": 204
     },
     {
@@ -337,17 +373,32 @@
     },
     {
       "method": "GET",
-      "path": "/medical-records/8",
-      "status": 200
-    },
-    {
-      "method": "GET",
-      "path": "/medical-records/8",
+      "path": "/medical-records/11",
       "status": 403
     },
     {
       "method": "GET",
-      "path": "/medical-records/8",
+      "path": "/medical-records/11",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/11",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/11",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/11",
       "status": 403
     },
     {
@@ -357,17 +408,17 @@
     },
     {
       "method": "PATCH",
-      "path": "/medical-records/8",
+      "path": "/medical-records/11",
       "status": 200
     },
     {
       "method": "PATCH",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 409
     },
     {
       "method": "DELETE",
-      "path": "/medical-records/8",
+      "path": "/medical-records/11",
       "status": 204
     },
     {
@@ -377,17 +428,17 @@
     },
     {
       "method": "PATCH",
-      "path": "/appointments/14",
+      "path": "/appointments/19",
       "status": 200
     },
     {
       "method": "DELETE",
-      "path": "/medical-records/10",
+      "path": "/medical-records/13",
       "status": 409
     },
     {
       "method": "PATCH",
-      "path": "/medical-records/10",
+      "path": "/medical-records/13",
       "status": 409
     },
     {
@@ -397,12 +448,12 @@
     },
     {
       "method": "PATCH",
-      "path": "/appointments/16",
+      "path": "/appointments/21",
       "status": 200
     },
     {
       "method": "DELETE",
-      "path": "/appointments/16",
+      "path": "/appointments/21",
       "status": 204
     },
     {
@@ -429,7 +480,7 @@
     },
     {
       "method": "PATCH",
-      "path": "/users/16",
+      "path": "/users/20",
       "status": 200
     },
     {

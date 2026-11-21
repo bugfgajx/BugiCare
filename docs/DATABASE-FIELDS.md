@@ -1,6 +1,6 @@
 # Database field dictionary
 
-Generated from the independently imported schema on MySQL 8.4.13.
+Generated from the aligned MySQL schema. Original five tables/columns retained; authentication, MFA and IsRead additions are documented in LAB-ALIGNMENT.md.
 
 | Table | Column | SQL type | Nullable | Key |
 | --- | --- | --- | --- | --- |
@@ -36,6 +36,7 @@ Generated from the independently imported schema on MySQL 8.4.13.
 | notification | NotificationType | varchar(20) | NO | - |
 | notification | SentDate | datetime | NO | - |
 | notification | Status | varchar(20) | NO | - |
+| notification | IsRead | tinyint(1) | NO | - |
 | patient | PatientID | int | NO | PRI |
 | patient | FirstName | varchar(50) | NO | - |
 | patient | LastName | varchar(50) | NO | - |
@@ -51,3 +52,7 @@ Generated from the independently imported schema on MySQL 8.4.13.
 | useraccount | IsActive | tinyint(1) | NO | - |
 | useraccount | PatientID | int | YES | UNI |
 | useraccount | DoctorID | int | YES | UNI |
+| useraccount | MfaSecret | text | YES | - |
+| useraccount | MfaEnabled | tinyint(1) | NO | - |
+| useraccount | MfaLastCounter | bigint | YES | - |
+| useraccount | AuthVersion | int | NO | - |

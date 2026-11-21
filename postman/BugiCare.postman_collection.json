@@ -402,7 +402,7 @@
           ]
         },
         {
-          "name": "Current doctor identity",
+          "name": "Current dentist identity",
           "request": {
             "method": "GET",
             "header": [],
@@ -474,7 +474,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"userId\": 3,\n  \"email\": \"doctor@bugicare.test\",\n  \"role\": \"Doctor\",\n  \"isActive\": true,\n  \"patientId\": null,\n  \"doctorId\": 1\n}"
+              "body": "{\n  \"userId\": 3,\n  \"email\": \"doctor@bugicare.test\",\n  \"role\": \"Dentist\",\n  \"isActive\": true,\n  \"mfaEnabled\": false,\n  \"authVersion\": 0,\n  \"patientId\": null,\n  \"doctorId\": 1\n}"
             }
           ]
         },
@@ -565,7 +565,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"userId\": 13,\n  \"patientId\": 11,\n  \"email\": \"registered-1795261042364@bugicare.test\",\n  \"role\": \"Patient\"\n}"
+              "body": "{\n  \"userId\": 17,\n  \"patientId\": 15,\n  \"email\": \"registered-1795261866773@bugicare.test\",\n  \"role\": \"Patient\"\n}"
             }
           ]
         },
@@ -759,7 +759,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"email\": \"staff-1795261042364@bugicare.test\",\n  \"role\": \"Receptionist\",\n  \"isActive\": true,\n  \"patientId\": null,\n  \"doctorId\": null,\n  \"userId\": 16\n}"
+              "body": "{\n  \"email\": \"staff-1795261866773@bugicare.test\",\n  \"role\": \"Receptionist\",\n  \"isActive\": true,\n  \"patientId\": null,\n  \"doctorId\": null,\n  \"mfaSecret\": null,\n  \"mfaLastCounter\": null,\n  \"userId\": 20,\n  \"mfaEnabled\": false,\n  \"authVersion\": 0\n}"
             }
           ]
         },
@@ -853,7 +853,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"userId\": 1,\n      \"email\": \"admin@bugicare.test\",\n      \"role\": \"Admin\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 2,\n      \"email\": \"receptionist@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 3,\n      \"email\": \"doctor@bugicare.test\",\n      \"role\": \"Doctor\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": 1\n    },\n    {\n      \"userId\": 4,\n      \"email\": \"patient@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"patientId\": 1,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 5,\n      \"email\": \"registered-1795260409000@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"patientId\": 2,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 6,\n      \"email\": \"staff-1795260409000@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 7,\n      \"email\": \"patient-1795260499138@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"patientId\": 5,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 8,\n      \"email\": \"staff-1795260499138@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 9,\n      \"email\": \"registered-1795260605666@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"patientId\": 7,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 11,\n      \"email\": \"otherdoctor-1795260605666@bugicare.test\",\n      \"role\": \"Doctor\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": 5\n    },\n    {\n      \"userId\": 12,\n      \"email\": \"staff-1795260605666@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 13,\n      \"email\": \"registered-1795261042364@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"patientId\": 11,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 15,\n      \"email\": \"otherdoctor-1795261042364@bugicare.test\",\n      \"role\": \"Doctor\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": 7\n    },\n    {\n      \"userId\": 16,\n      \"email\": \"staff-1795261042364@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": true,\n      \"patientId\": null,\n      \"doctorId\": null\n    }\n  ],\n  \"total\": 14,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"userId\": 1,\n      \"email\": \"admin@bugicare.test\",\n      \"role\": \"Admin\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 2,\n      \"email\": \"receptionist@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 3,\n      \"email\": \"doctor@bugicare.test\",\n      \"role\": \"Dentist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": 1\n    },\n    {\n      \"userId\": 4,\n      \"email\": \"patient@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 1,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 5,\n      \"email\": \"registered-1795260409000@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 2,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 6,\n      \"email\": \"staff-1795260409000@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 7,\n      \"email\": \"patient-1795260499138@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 5,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 8,\n      \"email\": \"staff-1795260499138@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 9,\n      \"email\": \"registered-1795260605666@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 7,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 11,\n      \"email\": \"otherdoctor-1795260605666@bugicare.test\",\n      \"role\": \"Dentist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": 5\n    },\n    {\n      \"userId\": 12,\n      \"email\": \"staff-1795260605666@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 13,\n      \"email\": \"registered-1795261042364@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 11,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 15,\n      \"email\": \"otherdoctor-1795261042364@bugicare.test\",\n      \"role\": \"Dentist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": 7\n    },\n    {\n      \"userId\": 16,\n      \"email\": \"staff-1795261042364@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": false,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 17,\n      \"email\": \"registered-1795261866773@bugicare.test\",\n      \"role\": \"Patient\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": 15,\n      \"doctorId\": null\n    },\n    {\n      \"userId\": 19,\n      \"email\": \"otherdoctor-1795261866773@bugicare.test\",\n      \"role\": \"Dentist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": 9\n    },\n    {\n      \"userId\": 20,\n      \"email\": \"staff-1795261866773@bugicare.test\",\n      \"role\": \"Receptionist\",\n      \"isActive\": true,\n      \"mfaEnabled\": false,\n      \"authVersion\": 0,\n      \"patientId\": null,\n      \"doctorId\": null\n    }\n  ],\n  \"total\": 17,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
@@ -957,7 +957,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"userId\": 16,\n  \"email\": \"staff-1795261042364@bugicare.test\",\n  \"role\": \"Receptionist\",\n  \"isActive\": false,\n  \"patientId\": null,\n  \"doctorId\": null\n}"
+              "body": "{\n  \"userId\": 20,\n  \"email\": \"staff-1795261866773@bugicare.test\",\n  \"role\": \"Receptionist\",\n  \"isActive\": false,\n  \"mfaSecret\": null,\n  \"mfaEnabled\": false,\n  \"mfaLastCounter\": null,\n  \"authVersion\": 0,\n  \"patientId\": null,\n  \"doctorId\": null\n}"
             }
           ]
         }
@@ -977,14 +977,7 @@
               }
             ],
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{receptionistToken}}",
-                  "type": "string"
-                }
-              ]
+              "type": "noauth"
             },
             "url": {
               "raw": "{{baseUrl}}/patients",
@@ -1029,14 +1022,7 @@
                   }
                 ],
                 "auth": {
-                  "type": "bearer",
-                  "bearer": [
-                    {
-                      "key": "token",
-                      "value": "{{receptionistToken}}",
-                      "type": "string"
-                    }
-                  ]
+                  "type": "noauth"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/patients",
@@ -1065,7 +1051,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"patientId\": 14,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261042364@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
+              "body": "{\n  \"patientId\": 18,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261866773@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
             }
           ]
         },
@@ -1141,7 +1127,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"patientId\": 14,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261042364@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
+              "body": "{\n  \"patientId\": 18,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261866773@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
             }
           ]
         },
@@ -1246,7 +1232,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"patientId\": 14,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261042364@bugicare.test\",\n  \"address\": \"Updated fictional address\"\n}"
+              "body": "{\n  \"patientId\": 18,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261866773@bugicare.test\",\n  \"address\": \"Updated fictional address\"\n}"
             }
           ]
         },
@@ -1322,7 +1308,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"patientId\": 14,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261042364@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
+              "body": "{\n  \"patientId\": 18,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUD\",\n  \"dateOfBirth\": \"2000-02-29\",\n  \"gender\": \"Other\",\n  \"phoneNumber\": \"09170000009\",\n  \"email\": \"crud-1795261866773@bugicare.test\",\n  \"address\": \"Fictional test address\"\n}"
             }
           ]
         },
@@ -1474,12 +1460,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Patient not found.\",\n  \"errors\": [\n    \"Patient not found.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.395Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Patient not found.\",\n  \"errors\": [\n    \"Patient not found.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:07.868Z\"\n}"
             }
           ]
         },
         {
-          "name": "List own profile",
+          "name": "List patients as receptionist",
           "request": {
             "method": "GET",
             "header": [],
@@ -1488,7 +1474,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{accessToken}}",
+                  "value": "{{receptionistToken}}",
                   "type": "string"
                 }
               ]
@@ -1526,7 +1512,7 @@
           ],
           "response": [
             {
-              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "name": "Illustrative response shape",
               "originalRequest": {
                 "method": "GET",
                 "header": [],
@@ -1535,7 +1521,7 @@
                   "bearer": [
                     {
                       "key": "token",
-                      "value": "{{accessToken}}",
+                      "value": "{{receptionistToken}}",
                       "type": "string"
                     }
                   ]
@@ -1568,7 +1554,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"patientId\": 11,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"Registered\",\n      \"dateOfBirth\": \"2000-02-29\",\n      \"gender\": \"Other\",\n      \"phoneNumber\": \"09170000009\",\n      \"email\": \"registered-1795261042364@bugicare.test\",\n      \"address\": \"Fictional test address\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"note\": \"Illustrative response only. Actual verified responses are in docs/e2e-results.json.\"\n}"
             }
           ]
         }
@@ -1676,7 +1662,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"doctorId\": 7,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"OtherDoctor\",\n  \"specialization\": \"Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"otherdoctor-1795261042364@bugicare.test\"\n}"
+              "body": "{\n  \"doctorId\": 9,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"OtherDoctor\",\n  \"specialization\": \"Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"otherdoctor-1795261866773@bugicare.test\"\n}"
             }
           ]
         },
@@ -1762,7 +1748,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"doctorId\": 1,\n      \"firstName\": \"Alex\",\n      \"lastName\": \"Example\",\n      \"specialization\": \"General Dentistry\",\n      \"phoneNumber\": \"09170000002\",\n      \"email\": \"doctor@bugicare.test\"\n    },\n    {\n      \"doctorId\": 5,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"OtherDoctor\",\n      \"specialization\": \"Dentistry\",\n      \"phoneNumber\": \"09170000008\",\n      \"email\": \"otherdoctor-1795260605666@bugicare.test\"\n    },\n    {\n      \"doctorId\": 6,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"CRUDDoctor\",\n      \"specialization\": \"Dentistry\",\n      \"phoneNumber\": \"09170000008\",\n      \"email\": \"cruddoctor-1795261042364@bugicare.test\"\n    }\n  ],\n  \"total\": 3,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"doctorId\": 1,\n      \"firstName\": \"Alex\",\n      \"lastName\": \"Example\",\n      \"specialization\": \"General Dentistry\",\n      \"phoneNumber\": \"09170000002\",\n      \"email\": \"doctor@bugicare.test\"\n    },\n    {\n      \"doctorId\": 5,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"OtherDoctor\",\n      \"specialization\": \"Dentistry\",\n      \"phoneNumber\": \"09170000008\",\n      \"email\": \"otherdoctor-1795260605666@bugicare.test\"\n    },\n    {\n      \"doctorId\": 7,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"OtherDoctor\",\n      \"specialization\": \"Dentistry\",\n      \"phoneNumber\": \"09170000008\",\n      \"email\": \"otherdoctor-1795261042364@bugicare.test\"\n    },\n    {\n      \"doctorId\": 8,\n      \"firstName\": \"Fictional\",\n      \"lastName\": \"CRUDDoctor\",\n      \"specialization\": \"Dentistry\",\n      \"phoneNumber\": \"09170000008\",\n      \"email\": \"cruddoctor-1795261866773@bugicare.test\"\n    }\n  ],\n  \"total\": 4,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
@@ -1838,7 +1824,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"doctorId\": 6,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUDDoctor\",\n  \"specialization\": \"Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"cruddoctor-1795261042364@bugicare.test\"\n}"
+              "body": "{\n  \"doctorId\": 8,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUDDoctor\",\n  \"specialization\": \"Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"cruddoctor-1795261866773@bugicare.test\"\n}"
             }
           ]
         },
@@ -1942,7 +1928,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"doctorId\": 6,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUDDoctor\",\n  \"specialization\": \"General Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"cruddoctor-1795261042364@bugicare.test\"\n}"
+              "body": "{\n  \"doctorId\": 8,\n  \"firstName\": \"Fictional\",\n  \"lastName\": \"CRUDDoctor\",\n  \"specialization\": \"General Dentistry\",\n  \"phoneNumber\": \"09170000008\",\n  \"email\": \"cruddoctor-1795261866773@bugicare.test\"\n}"
             }
           ]
         },
@@ -2058,7 +2044,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\"\n}",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2110,7 +2096,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\"\n}",
+                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2126,7 +2112,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"appointmentId\": 16,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2036-06-22\",\n  \"appointmentTime\": \"12:00:00\",\n  \"reason\": \"Fictional test 1795261042364\",\n  \"status\": \"Scheduled\"\n}"
+              "body": "{\n  \"appointmentId\": 21,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2048-07-18\",\n  \"appointmentTime\": \"12:00:00\",\n  \"reason\": \"Fictional test 1795261866773\",\n  \"status\": \"Scheduled\"\n}"
             }
           ]
         },
@@ -2202,7 +2188,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"appointmentId\": 14,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2036-06-22\",\n  \"appointmentTime\": \"11:00:00\",\n  \"reason\": \"Fictional test 1795261042364\",\n  \"status\": \"Scheduled\"\n}"
+              "body": "{\n  \"appointmentId\": 19,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2048-07-18\",\n  \"appointmentTime\": \"11:00:00\",\n  \"reason\": \"Fictional test 1795261866773\",\n  \"status\": \"Scheduled\"\n}"
             }
           ]
         },
@@ -2296,7 +2282,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"appointmentId\": 14,\n      \"patientId\": 11,\n      \"doctorId\": 1,\n      \"appointmentDate\": \"2036-06-22\",\n      \"appointmentTime\": \"11:00:00\",\n      \"reason\": \"Fictional test 1795261042364\",\n      \"status\": \"Scheduled\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"appointmentId\": 19,\n      \"patientId\": 15,\n      \"doctorId\": 1,\n      \"appointmentDate\": \"2048-07-18\",\n      \"appointmentTime\": \"11:00:00\",\n      \"reason\": \"Fictional test 1795261866773\",\n      \"status\": \"Scheduled\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
@@ -2331,7 +2317,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\"\n}",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2382,7 +2368,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\"\n}",
+                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2398,7 +2384,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 409,\n  \"message\": \"Duplicate email, linked record, or appointment slot.\",\n  \"errors\": [\n    \"Duplicate email, linked record, or appointment slot.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:24.417Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 409,\n  \"message\": \"Duplicate email, linked record, or appointment slot.\",\n  \"errors\": [\n    \"Duplicate email, linked record, or appointment slot.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.881Z\"\n}"
             }
           ]
         }
@@ -2506,7 +2492,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"recordId\": 10,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentId\": 14,\n  \"visitDate\": \"2036-06-22\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Testing only\"\n}"
+              "body": "{\n  \"recordId\": 13,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentId\": 19,\n  \"visitDate\": \"2048-07-18\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Testing only\"\n}"
             }
           ]
         },
@@ -2580,12 +2566,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"recordId\": 3,\n      \"patientId\": 2,\n      \"doctorId\": 1,\n      \"appointmentId\": 2,\n      \"visitDate\": \"2054-08-23\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    },\n    {\n      \"recordId\": 7,\n      \"patientId\": 7,\n      \"doctorId\": 1,\n      \"appointmentId\": 9,\n      \"visitDate\": \"2045-07-07\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    },\n    {\n      \"recordId\": 8,\n      \"patientId\": 11,\n      \"doctorId\": 1,\n      \"appointmentId\": 14,\n      \"visitDate\": \"2036-06-22\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    }\n  ],\n  \"total\": 3,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"recordId\": 3,\n      \"patientId\": 2,\n      \"doctorId\": 1,\n      \"appointmentId\": 2,\n      \"visitDate\": \"2054-08-23\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    },\n    {\n      \"recordId\": 7,\n      \"patientId\": 7,\n      \"doctorId\": 1,\n      \"appointmentId\": 9,\n      \"visitDate\": \"2045-07-07\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    },\n    {\n      \"recordId\": 10,\n      \"patientId\": 11,\n      \"doctorId\": 1,\n      \"appointmentId\": 14,\n      \"visitDate\": \"2036-06-22\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    },\n    {\n      \"recordId\": 11,\n      \"patientId\": 15,\n      \"doctorId\": 1,\n      \"appointmentId\": 19,\n      \"visitDate\": \"2048-07-18\",\n      \"diagnosis\": \"Fictional checkup\",\n      \"treatment\": \"Fictional advice\",\n      \"notes\": \"Testing only\"\n    }\n  ],\n  \"total\": 4,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
         {
-          "name": "Read own record as patient",
+          "name": "Read assigned record as dentist",
           "request": {
             "method": "GET",
             "header": [],
@@ -2594,7 +2580,7 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{accessToken}}",
+                  "value": "{{doctorToken}}",
                   "type": "string"
                 }
               ]
@@ -2632,7 +2618,7 @@
                   "bearer": [
                     {
                       "key": "token",
-                      "value": "{{accessToken}}",
+                      "value": "{{doctorToken}}",
                       "type": "string"
                     }
                   ]
@@ -2656,7 +2642,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"recordId\": 8,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentId\": 14,\n  \"visitDate\": \"2036-06-22\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Testing only\"\n}"
+              "body": "{\n  \"recordId\": 11,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentId\": 19,\n  \"visitDate\": \"2048-07-18\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Testing only\"\n}"
             }
           ]
         },
@@ -2760,7 +2746,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"recordId\": 8,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentId\": 14,\n  \"visitDate\": \"2036-06-22\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Updated fictional notes\"\n}"
+              "body": "{\n  \"recordId\": 11,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentId\": 19,\n  \"visitDate\": \"2048-07-18\",\n  \"diagnosis\": \"Fictional checkup\",\n  \"treatment\": \"Fictional advice\",\n  \"notes\": \"Updated fictional notes\"\n}"
             }
           ]
         },
@@ -2876,7 +2862,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"patientId\": {{patientId}},\n  \"appointmentId\": {{appointmentId}},\n  \"message\": \"Fictional appointment reminder\",\n  \"notificationType\": \"Reminder\"\n}",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"appointmentId\": {{appointmentId}},\n  \"message\": \"Fictional appointment reminder\",\n  \"notificationType\": \"InApp\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2928,7 +2914,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"appointmentId\": {{appointmentId}},\n  \"message\": \"Fictional appointment reminder\",\n  \"notificationType\": \"Reminder\"\n}",
+                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"appointmentId\": {{appointmentId}},\n  \"message\": \"Fictional appointment reminder\",\n  \"notificationType\": \"InApp\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -2944,7 +2930,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"patientId\": 11,\n  \"appointmentId\": 14,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"Reminder\",\n  \"sentDate\": \"2026-11-21T11:37:24.910Z\",\n  \"status\": \"Unread\",\n  \"notificationId\": 18\n}"
+              "body": "{\n  \"patientId\": 15,\n  \"appointmentId\": 19,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"InApp\",\n  \"sentDate\": \"2026-11-21T11:51:09.365Z\",\n  \"status\": \"Sent\",\n  \"isRead\": false,\n  \"notificationId\": 24\n}"
             }
           ]
         },
@@ -3018,7 +3004,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"notificationId\": 18,\n      \"patientId\": 11,\n      \"appointmentId\": 14,\n      \"message\": \"Fictional reminder\",\n      \"notificationType\": \"Reminder\",\n      \"sentDate\": \"2026-11-21T11:37:25.000Z\",\n      \"status\": \"Unread\"\n    },\n    {\n      \"notificationId\": 17,\n      \"patientId\": 11,\n      \"appointmentId\": 14,\n      \"message\": \"Appointment scheduled for 2036-06-22 at 11:00:00.\",\n      \"notificationType\": \"Appointment\",\n      \"sentDate\": \"2026-11-21T11:37:24.000Z\",\n      \"status\": \"Unread\"\n    }\n  ],\n  \"total\": 2,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"notificationId\": 24,\n      \"patientId\": 15,\n      \"appointmentId\": 19,\n      \"message\": \"Fictional reminder\",\n      \"notificationType\": \"InApp\",\n      \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n      \"isRead\": false,\n      \"status\": \"Sent\"\n    },\n    {\n      \"notificationId\": 23,\n      \"patientId\": 15,\n      \"appointmentId\": 19,\n      \"message\": \"Appointment scheduled for 2048-07-18 at 11:00:00.\",\n      \"notificationType\": \"InApp\",\n      \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n      \"isRead\": false,\n      \"status\": \"Sent\"\n    }\n  ],\n  \"total\": 2,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
@@ -3094,7 +3080,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"notificationId\": 18,\n  \"patientId\": 11,\n  \"appointmentId\": 14,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"Reminder\",\n  \"sentDate\": \"2026-11-21T11:37:25.000Z\",\n  \"status\": \"Unread\"\n}"
+              "body": "{\n  \"notificationId\": 24,\n  \"patientId\": 15,\n  \"appointmentId\": 19,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"InApp\",\n  \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n  \"isRead\": false,\n  \"status\": \"Sent\"\n}"
             }
           ]
         },
@@ -3130,7 +3116,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"Read\"\n}",
+              "raw": "{\n  \"isRead\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3182,7 +3168,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"status\": \"Read\"\n}",
+                  "raw": "{\n  \"isRead\": true\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -3198,7 +3184,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"notificationId\": 18,\n  \"patientId\": 11,\n  \"appointmentId\": 14,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"Reminder\",\n  \"sentDate\": \"2026-11-21T11:37:25.000Z\",\n  \"status\": \"Read\"\n}"
+              "body": "{\n  \"notificationId\": 24,\n  \"patientId\": 15,\n  \"appointmentId\": 19,\n  \"message\": \"Fictional reminder\",\n  \"notificationType\": \"InApp\",\n  \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n  \"isRead\": true,\n  \"status\": \"Sent\"\n}"
             }
           ]
         },
@@ -3276,7 +3262,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": [\n    {\n      \"notificationId\": 18,\n      \"patientId\": 11,\n      \"appointmentId\": 14,\n      \"message\": \"Fictional reminder\",\n      \"notificationType\": \"Reminder\",\n      \"sentDate\": \"2026-11-21T11:37:25.000Z\",\n      \"status\": \"Read\"\n    },\n    {\n      \"notificationId\": 17,\n      \"patientId\": 11,\n      \"appointmentId\": 14,\n      \"message\": \"Appointment scheduled for 2036-06-22 at 11:00:00.\",\n      \"notificationType\": \"Appointment\",\n      \"sentDate\": \"2026-11-21T11:37:24.000Z\",\n      \"status\": \"Unread\"\n    }\n  ],\n  \"total\": 2,\n  \"page\": 1,\n  \"limit\": 20\n}"
+              "body": "{\n  \"data\": [\n    {\n      \"notificationId\": 24,\n      \"patientId\": 15,\n      \"appointmentId\": 19,\n      \"message\": \"Fictional reminder\",\n      \"notificationType\": \"InApp\",\n      \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n      \"isRead\": true,\n      \"status\": \"Sent\"\n    },\n    {\n      \"notificationId\": 23,\n      \"patientId\": 15,\n      \"appointmentId\": 19,\n      \"message\": \"Appointment scheduled for 2048-07-18 at 11:00:00.\",\n      \"notificationType\": \"InApp\",\n      \"sentDate\": \"2026-11-21T11:51:09.000Z\",\n      \"isRead\": false,\n      \"status\": \"Sent\"\n    }\n  ],\n  \"total\": 2,\n  \"page\": 1,\n  \"limit\": 20\n}"
             }
           ]
         },
@@ -3456,7 +3442,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"appointmentId\": 16,\n  \"patientId\": 11,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2036-06-22\",\n  \"appointmentTime\": \"12:00:00\",\n  \"reason\": \"Fictional test 1795261042364\",\n  \"status\": \"Cancelled\"\n}"
+              "body": "{\n  \"appointmentId\": 21,\n  \"patientId\": 15,\n  \"doctorId\": 1,\n  \"appointmentDate\": \"2048-07-18\",\n  \"appointmentTime\": \"12:00:00\",\n  \"reason\": \"Fictional test 1795261866773\",\n  \"status\": \"Cancelled\"\n}"
             }
           ]
         },
@@ -3597,7 +3583,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or expired token.\",\n  \"errors\": [\n    \"Invalid or expired token.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.330Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or expired token.\",\n  \"errors\": [\n    \"Invalid or expired token.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:07.786Z\"\n}"
             }
           ]
         },
@@ -3801,7 +3787,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"dateOfBirth must be a valid ISO 8601 date string\",\n  \"errors\": [\n    \"dateOfBirth must be a valid ISO 8601 date string\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.398Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"dateOfBirth must be a valid ISO 8601 date string\",\n  \"errors\": [\n    \"dateOfBirth must be a valid ISO 8601 date string\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:07.872Z\"\n}"
             }
           ]
         },
@@ -3877,7 +3863,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Patient not found.\",\n  \"errors\": [\n    \"Patient not found.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.395Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Patient not found.\",\n  \"errors\": [\n    \"Patient not found.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:07.868Z\"\n}"
             }
           ]
         },
@@ -3953,7 +3939,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You may access only your own patient information.\",\n  \"errors\": [\n    \"You may access only your own patient information.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.865Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You may access only your own patient information.\",\n  \"errors\": [\n    \"You may access only your own patient information.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.357Z\"\n}"
             }
           ]
         },
@@ -4027,7 +4013,819 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:37:23.388Z\"\n}"
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:09.399Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient cannot list patients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/patients",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients"
+                  ]
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.350Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin cannot edit patient profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"Forbidden\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/patients/{{patientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients",
+                    "{{patientId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"address\": \"Forbidden\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.359Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient cannot edit own profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address\": \"Forbidden\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/patients/{{patientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients",
+                    "{{patientId}}"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"address\": \"Forbidden\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.359Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Admin cannot book appointments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{adminToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/appointments",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "appointments"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"patientId\": {{patientId}},\n  \"doctorId\": {{doctorId}},\n  \"appointmentDate\": \"{{appointmentDate}}\",\n  \"appointmentTime\": \"{{appointmentTime}}\",\n  \"reason\": \"Fictional Postman demonstration\",\n  \"status\": \"Scheduled\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.867Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Receptionist cannot use patient inbox route",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{receptionistToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "notifications"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{receptionistToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/patients/{{patientId}}/notifications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients",
+                    "{{patientId}}",
+                    "notifications"
+                  ]
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You may access only your own patient information.\",\n  \"errors\": [\n    \"You may access only your own patient information.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:08.361Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient cannot read clinical records",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{accessToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/medical-records",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medical-records"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Representative captured response (fictional test data; JWT redacted)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{accessToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/medical-records",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "medical-records"
+                  ]
+                }
+              },
+              "status": "403",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"You do not have permission for this operation.\",\n  \"errors\": [\n    \"You do not have permission for this operation.\"\n  ],\n  \"timestamp\": \"2026-11-21T11:51:09.399Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "MFA setup needs JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/mfa/setup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "mfa",
+                "setup"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response shape",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/mfa/setup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "mfa",
+                    "setup"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"{{demoPassword}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Example error; actual message depends on request.\",\n  \"errors\": [\n    \"Example validation or permission error.\"\n  ],\n  \"timestamp\": \"2026-11-21T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "MFA enable needs JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/mfa/enable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "mfa",
+                "enable"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{demoPassword}}\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response shape",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/mfa/enable",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "mfa",
+                    "enable"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"{{demoPassword}}\",\n  \"otp\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Example error; actual message depends on request.\",\n  \"errors\": [\n    \"Example validation or permission error.\"\n  ],\n  \"timestamp\": \"2026-11-21T00:00:00.000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "MFA disable needs JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/mfa/disable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "mfa",
+                "disable"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"{{demoPassword}}\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Illustrative response shape",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "noauth"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/mfa/disable",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "mfa",
+                    "disable"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"password\": \"{{demoPassword}}\",\n  \"otp\": \"123456\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "401",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Example error; actual message depends on request.\",\n  \"errors\": [\n    \"Example validation or permission error.\"\n  ],\n  \"timestamp\": \"2026-11-21T00:00:00.000Z\"\n}"
             }
           ]
         }

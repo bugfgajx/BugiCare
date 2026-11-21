@@ -1,12 +1,12 @@
 {
-  "executedAt": "2026-11-21T11:28:25.054Z",
+  "executedAt": "2026-11-21T11:56:12.464Z",
   "requests": {
-    "total": 45,
+    "total": 54,
     "pending": 0,
     "failed": 0
   },
   "assertions": {
-    "total": 50,
+    "total": 59,
     "pending": 0,
     "failed": 0
   },

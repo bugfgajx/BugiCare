@@ -2,16 +2,16 @@
 
 Patient Appointment and Record Management Information System for ITEC 116.
 
-NestJS, TypeScript, TypeORM, MySQL, JWT, bcrypt, class-validator and Postman. **32 application endpoints** under `/api/v1`, plus Swagger. No frontend or SMS subscription is needed.
+NestJS, TypeScript, TypeORM, MySQL, JWT, bcrypt, class-validator and Postman. **35 application endpoints** under `/api/v1`, plus Swagger. No frontend or SMS subscription is needed.
 
 ## Verified delivery
 
 - Real MySQL 8.4.13 migration, seed, connection and persistence verified.
-- All 32 endpoints exercised in 87 HTTP/scenario checks; six policy/validation tests passed.
-- Postman collection: 45 requests, 50 assertions, zero failures.
+- 32 core endpoints exercised in 97 HTTP/scenario checks; 21 MFA checks cover the 3 added endpoints; all 50 Lab 06 role/route cases and six policy/validation tests passed.
+- Postman collection: 54 requests, 59 assertions, zero failures.
 - TypeScript compilation passed. Dependency audit reported zero vulnerabilities at verification time.
 - Five original domain tables retained, plus UserAccount. Completed clinical records are protected from editing/deletion.
-- Final guidelines and submitted Labs 03–06 were not attached. The supplied brief is the design source; exact lab compliance remains unverified. See `docs/DESIGN-DECISIONS.md`.
+- Labs 03–06 were reviewed from the shared conversation and confirmed by the student as the submitted answers. Permissions now match Lab 06 exactly. The separate final-project PDF is still unavailable for direct review. See `docs/LAB-ALIGNMENT.md`.
 
 ## Standard local setup
 
@@ -69,22 +69,32 @@ All seeded accounts use the password in local SEED_PASSWORD:
 | --- | --- |
 | Admin | admin@bugicare.test |
 | Receptionist | receptionist@bugicare.test |
-| Doctor | doctor@bugicare.test |
+| Dentist | doctor@bugicare.test |
 | Patient | patient@bugicare.test |
 
-Seed skips when accounts exist; it never resets passwords or overwrites clinic data. Registration always creates a Patient. Admins provision staff through `/users`.
+Seed skips when accounts exist; it never resets passwords or overwrites clinic data. Public `/patients` creates a profile only. `/auth/register` creates a profile plus Patient login account atomically. Admins provision staff through `/users` using role Dentist for providers.
+
+## Upgrade an existing checkout
+
+Stop the old API, then run `npm ci`, `npm run build`, `npm run db:migrate` and restart. The alignment migration preserves existing IDs, profiles, password hashes and clinical history while changing the Doctor account role to Dentist. The Doctor table and `/doctors` route keep their original names.
+
+## Lab 06 security configuration
+
+Optional authenticator-app MFA and configurable HTTPS are implemented. Follow `docs/SECURITY-SETUP.md` to configure MFA_ENCRYPTION_KEY and TLS certificate paths. Production mode requires TLS. The prepared local demo stays on loopback HTTP; HTTPS was verified separately with certificate validation enabled.
+
+Additional checks: `npm run test:permissions` (50 access-matrix cases), `npm run test:mfa` (21 MFA checks), `npm run test:https` (requires test certificate paths; 4 checks). Wait 60 seconds between API test suites so the real login rate limit does not interrupt later runs.
 
 ## Postman
 
 Import `postman/BugiCare.postman_collection.json` and `postman/BugiCare.local.postman_environment.json`. Select the environment and set **demoPassword** to local SEED_PASSWORD. Run all seven folders in order. Tokens and IDs are captured automatically; do not assume ID 1.
 
-The Patients folder demonstrates full CRUD and confirms deletion with 404. Every endpoint is covered. Do not export populated token/password environments into Git. The collection passed using Newman 6.2.3; Newman is intentionally excluded from project dependencies because its audit had vulnerabilities. Use Postman's Collection Runner for demonstrations.
+The Patients folder demonstrates full CRUD and confirms deletion with 404. All 35 endpoints are represented; the three MFA requests check rejection without a token. Full authenticated MFA enrollment is separately covered by `npm run test:mfa`. Do not export populated token/password environments into Git. The collection passed using Newman 6.2.3; Newman is intentionally excluded from project dependencies because its audit had vulnerabilities. Use Postman's Collection Runner for demonstrations.
 
 ## Database import / export
 
-Preferred: `npm run db:migrate`, then `npm run db:seed`.
+Preferred: `npm run db:migrate`, then `npm run db:seed`. Existing databases must use migrations, not re-import.
 
-Alternative: in phpMyAdmin connected to **MySQL**, create/select an empty bugicare database, click Import, choose `database/schema.sql`, and execute. This also records the initial migration. Configure `.env`, then run `npm run db:seed`. **Do not import into an initialized database.** This is reproducible schema SQL; the seed creates fictional data without publishing password hashes.
+Alternative: in phpMyAdmin connected to **MySQL**, create/select an empty bugicare database, click Import, choose `database/schema.sql`, and execute. This also records both applied migrations. Configure `.env`, then run `npm run db:seed`. **Do not import into an initialized database.** This is reproducible schema SQL; the seed creates fictional data without publishing password hashes.
 
 For a private local data export:
 

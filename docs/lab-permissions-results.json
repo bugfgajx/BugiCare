@@ -1,0 +1,358 @@
+{
+  "executedAt": "2026-11-21T11:53:23.468Z",
+  "passed": true,
+  "checks": 50,
+  "source": "User-confirmed Lab 06 access table",
+  "results": [
+    {
+      "method": "GET",
+      "path": "/patients",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "role": "Admin",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "role": "Receptionist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "role": "Patient",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1",
+      "role": "Admin",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1",
+      "role": "Receptionist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1",
+      "role": "Patient",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "role": "Public",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "role": "Admin",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "role": "Receptionist",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "role": "Dentist",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "role": "Patient",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/1",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/1",
+      "role": "Admin",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/1",
+      "role": "Receptionist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/1",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/patients/1",
+      "role": "Patient",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/doctors",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/doctors",
+      "role": "Admin",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/doctors",
+      "role": "Receptionist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/doctors",
+      "role": "Dentist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/doctors",
+      "role": "Patient",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/doctors/1",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/doctors/1",
+      "role": "Admin",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/doctors/1",
+      "role": "Receptionist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/doctors/1",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/doctors/1",
+      "role": "Patient",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/appointments?status=Scheduled&page=1",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/appointments?status=Scheduled&page=1",
+      "role": "Admin",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/appointments?status=Scheduled&page=1",
+      "role": "Receptionist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/appointments?status=Scheduled&page=1",
+      "role": "Dentist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/appointments?status=Scheduled&page=1",
+      "role": "Patient",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "role": "Admin",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "role": "Receptionist",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/appointments",
+      "role": "Patient",
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/14",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/14",
+      "role": "Admin",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/14",
+      "role": "Receptionist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/14",
+      "role": "Dentist",
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/medical-records/14",
+      "role": "Patient",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1/notifications",
+      "role": "Public",
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1/notifications",
+      "role": "Admin",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1/notifications",
+      "role": "Receptionist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1/notifications",
+      "role": "Dentist",
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/patients/1/notifications",
+      "role": "Patient",
+      "expected": 200,
+      "passed": true
+    }
+  ]
+}
