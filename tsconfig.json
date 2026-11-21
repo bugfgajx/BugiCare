@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "commonjs", "target": "ES2022", "outDir": "dist", "rootDir": ".",
+    "experimentalDecorators": true, "emitDecoratorMetadata": true, "esModuleInterop": true,
+    "strict": true, "strictPropertyInitialization": false, "skipLibCheck": true,
+    "sourceMap": true, "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts", "database/**/*.ts"], "exclude": ["node_modules", "dist"]
+}
