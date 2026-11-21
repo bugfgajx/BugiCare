@@ -1,0 +1,13 @@
+require('reflect-metadata');
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {validate}=require('class-validator');const {plainToInstance}=require('class-transformer');
+const {ownPatient,ownDoctor}=require('../dist/src/common/policy');
+const {PatientDto,UpdatePatientDto}=require('../dist/src/patients/patient.dto');
+const {AppointmentDto}=require('../dist/src/appointments/appointment.dto');
+const {RegisterDto}=require('../dist/src/auth/auth.dto');
+test('Patient ownership prevents URL ID substitution',()=>{assert.throws(()=>ownPatient({role:'Patient',patientId:1},2),{status:403});assert.doesNotThrow(()=>ownPatient({role:'Patient',patientId:1},1));});
+test('Doctor assignment prevents another doctor accessing records',()=>{assert.throws(()=>ownDoctor({role:'Doctor',doctorId:1},2),{status:403});});
+test('Null cannot clear a required name through PATCH',async()=>{assert.ok((await validate(plainToInstance(UpdatePatientDto,{firstName:null}))).length);});
+test('Nonexistent dates rejected',async()=>{const errors=await validate(plainToInstance(PatientDto,{dateOfBirth:'2025-02-30'}));assert.ok(errors.find(x=>x.property==='dateOfBirth'));});
+test('Time format cannot bypass database slot uniqueness',async()=>{const errors=await validate(plainToInstance(AppointmentDto,{appointmentTime:'09:00:30'}));assert.ok(errors.find(x=>x.property==='appointmentTime'));});
+test('Multibyte passwords cannot exceed bcrypt byte limit silently',async()=>{const errors=await validate(plainToInstance(RegisterDto,{password:'Aa1'+String.fromCodePoint(0x1f600).repeat(25)}));assert.ok(errors.find(x=>x.property==='password'));});

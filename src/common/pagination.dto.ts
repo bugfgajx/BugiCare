@@ -1,3 +1,4 @@
+import {ApiProperty,ApiPropertyOptional} from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsInt, Min, Max, IsOptional, IsIn } from 'class-validator';
 export class PageDto {
@@ -5,5 +6,5 @@ export class PageDto {
  @IsOptional() @Type(()=>Number) @IsInt() @Min(1) @Max(100) limit=20;
 }
 export class AppointmentQueryDto extends PageDto {
- @IsOptional() @IsIn(['Scheduled','Completed','Cancelled']) status?:string;
+ @ApiPropertyOptional({type:String}) @IsOptional() @IsIn(['Scheduled','Completed','Cancelled']) status?:string;
 }

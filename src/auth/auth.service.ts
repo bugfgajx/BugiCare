@@ -1,4 +1,4 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -11,6 +11,7 @@ export class AuthService {
  private readonly dummyHash=bcrypt.hashSync('Dummy-comparison-only-123',12);
  constructor(private db:DataSource,private jwt:JwtService) {}
  async register(dto:RegisterDto) {
+  if(dto.dateOfBirth>new Date().toISOString().slice(0,10)) throw new BadRequestException('Date of birth cannot be in the future.');
   const {password,...profile}=dto;
   const passwordHash=await bcrypt.hash(password,12);
   return this.db.transaction(async manager=>{
