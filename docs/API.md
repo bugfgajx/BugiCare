@@ -27,7 +27,7 @@ Base path: `/api/v1`. 35 application endpoints; Swagger UI and OpenAPI JSON are 
 | GET | /api/v1/appointments | Admin, Receptionist, Dentist (assigned), Patient (own) |
 | GET | /api/v1/appointments/:id | Admin, Receptionist, Dentist (assigned), Patient (own) |
 | POST | /api/v1/appointments | Patient (own), Receptionist |
-| PATCH | /api/v1/appointments/:id | Admin, Receptionist, Dentist (assigned); Patient cancels own |
+| PATCH | /api/v1/appointments/:id | Admin, Receptionist, Dentist (assigned); Patient cancels/reschedules own |
 | DELETE | /api/v1/appointments/:id | Admin, Receptionist; Cancelled with no record |
 | GET | /api/v1/medical-records | Dentist (assigned) only |
 | GET | /api/v1/medical-records/:id | Dentist (assigned) only |
@@ -46,7 +46,7 @@ Base path: `/api/v1`. 35 application endpoints; Swagger UI and OpenAPI JSON are 
 - Login: email, password, optional six-digit otp (required when MFA is enabled). Result: accessToken, tokenType=Bearer, expiresIn=3600.
 - Patient POST: firstName (50), lastName (50), dateOfBirth (YYYY-MM-DD, not future), gender (Male/Female/Other), phoneNumber (7–15 phone characters), email (100), address (255). PATCH permits any subset; null required values are rejected. Contact email changes do not change login email.
 - Doctor POST/PUT: firstName (50), lastName (50), specialization (100), phoneNumber (15), email (100). PUT requires all fields.
-- Appointment POST: patientId, doctorId (positive JSON integers), appointmentDate (valid YYYY-MM-DD), appointmentTime (HH:mm:00), reason (255). Optional status=Scheduled is accepted, matching Lab 05; other creation statuses are rejected. Omission defaults to Scheduled. PATCH accepts only status: Scheduled, Completed or Cancelled; only Scheduled transitions to Completed/Cancelled. GET list accepts status.
+- Appointment POST: patientId, doctorId (positive JSON integers), appointmentDate (valid YYYY-MM-DD), appointmentTime (HH:mm:00), reason (255). Optional status=Scheduled is accepted, matching Lab 05; other creation statuses are rejected. Omission defaults to Scheduled. Creation and rescheduling require a future Asia/Manila instant. PATCH supports status (Scheduled, Completed, Cancelled, CancelRequested) or action (reschedule, approveCancellation, rejectCancellation), cancellationReason, emergency, and rescheduling date/time. GET list accepts all four statuses. See APPOINTMENT-POLICY.md for exact state and role rules.
 - Medical record POST: patientId, doctorId, appointmentId, visitDate (matches appointment), diagnosis (255), treatment (255), optional notes (max 10000). PATCH accepts diagnosis, treatment, notes only. A linked appointment has at most one record.
 - Notification POST: patientId, appointmentId, message (255), notificationType (InApp). Server stores sentDate and delivery status Sent. IsRead is initially false; PATCH accepts isRead=true only. No SMS/Email sending is implemented.
 - Staff POST /users: email, password, role (Admin/Receptionist/Dentist); doctorId required only for Dentist. PATCH /users/:id: isActive boolean. No role changes or password reset endpoint.
@@ -71,4 +71,4 @@ MFA setup requires password and a bearer token; it returns a private secret/otpa
 
 ## State and deletion rules
 
-Creation and status changes store a notification atomically. Only Scheduled appointments can change state. Completing requires a clinical record; cancelling requires none. Patients may only cancel. Rescheduling uses cancellation and a new POST. Draft medical records can be edited/deleted; completed history is immutable. Only cancelled appointments without a record can be deleted; dependent reminders are removed in that transaction. Other foreign keys use RESTRICT and conflicts return 409.
+Creation and status changes store a notification atomically. Scheduled appointments can be completed, cancelled, or enter CancelRequested. Pending requests hold their slot until approved, and may be rejected back to Scheduled. Completing requires a clinical record; cancelling requires none and must be future. Late patient cancellations require review; staff decisions/cancellations require a reason. Patient and Receptionist rescheduling uses the existing PATCH endpoint with future-time validation; late patient rescheduling cannot bypass review. Draft medical records can be edited/deleted; completed history is immutable. Only cancelled appointments without a record can be deleted; dependent reminders are removed in that transaction. The new AppointmentAction audit uses SET NULL for its appointment link, retaining original ID and action details after permitted deletion. Other original foreign keys use RESTRICT and conflicts return 409.

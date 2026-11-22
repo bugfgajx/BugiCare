@@ -6,5 +6,5 @@ export class PageDto {
  @IsOptional() @Type(()=>Number) @IsInt() @Min(1) @Max(100) limit=20;
 }
 export class AppointmentQueryDto extends PageDto {
- @ApiPropertyOptional({type:String}) @IsOptional() @IsIn(['Scheduled','Completed','Cancelled']) status?:string;
+ @ApiPropertyOptional({type:String}) @IsOptional() @IsIn(['Scheduled','CancelRequested','Completed','Cancelled']) status?:string;
 }

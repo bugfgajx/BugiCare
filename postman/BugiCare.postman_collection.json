@@ -3374,7 +3374,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"Cancelled\"\n}",
+              "raw": "{\n  \"status\": \"Cancelled\",\n  \"cancellationReason\": \"Fictional demonstration cancellation\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

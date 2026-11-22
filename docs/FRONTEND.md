@@ -49,7 +49,7 @@ The login page also offers patient registration using `/auth/register`. Use a ne
 | Dashboard | Actual API totals for resources the role can list; no unauthorized count requests |
 | Patients | Admin/Receptionist list and create profiles; Receptionist edits; both delete unreferenced profiles; Patient sees only My profile |
 | Doctors | All roles view the directory; Admin creates, updates and deletes unreferenced doctors |
-| Appointments | Admin/Receptionist see clinic visits; Dentist sees assigned visits; Patient sees own visits. Receptionist/Patient create; Patient can cancel own scheduled visits. Staff can complete/cancel permitted visits. Admin/Receptionist can delete cancelled visits without medical records |
+| Appointments | Admin/Receptionist see clinic visits; Dentist sees assigned visits; Patient sees own visits. Receptionist/Patient create; Patient can cancel eligible own visits, request late cancellation, or reschedule at least 24 hours ahead. Authorized staff review pending requests. Staff can complete/cancel permitted visits. Admin/Receptionist can delete cancelled visits without medical records |
 | Medical records | Dentist only, for assigned appointments; create/edit/delete draft records while Scheduled; completed records remain read-only |
 | Notifications | Receptionist lists, creates and deletes in-app reminders; Patient reads own notifications and marks them read. Admin/Dentist do not have this page under the existing API rules |
 
@@ -57,7 +57,7 @@ The backend role remains `Dentist`; the UI labels it Dentist / Doctor. Admin doe
 
 Tables support pagination, loading and empty states. Selectors retrieve all API pages rather than silently truncating the first page. Forms validate required fields and limits; backend validation and conflict errors are shown. Delete operations require a confirmation dialog. JWTs are stored in sessionStorage, not localStorage; sign-out clears the token. No clinical records are cached persistently by the frontend.
 
-To demonstrate the visit workflow: sign in as Receptionist and book a patient with the linked doctor; sign in as Doctor, add a medical record for that appointment, then mark the appointment Completed. Sign in as Patient to see the visit and notifications. A completed visit is intentionally immutable. Reschedule by cancelling an eligible scheduled visit and booking another; existing endpoints do not support date/time editing.
+To demonstrate the visit workflow: sign in as Receptionist and book a patient with the linked doctor; sign in as Doctor, add a medical record for that appointment, then mark the appointment Completed. Sign in as Patient to see the visit and notifications. A completed visit is intentionally immutable. Use Reschedule on eligible Scheduled visits. Past booking times are rejected and late patient cancellations require staff review; see APPOINTMENT-POLICY.md.
 
 ## Verification
 
@@ -76,7 +76,7 @@ Verified on 22 November 2026:
 - Frontend TypeScript and Vite production build passed.
 - 35 read-only frontend/API/MySQL checks passed; evidence: `frontend-smoke-results.json`. The test logs in with existing seed accounts, checks scoped reads and forbidden requests, and compares an API patient with MySQL. It never seeds, edits or deletes records.
 - Browser sign-in error handling, successful sign-in, navigation, full refresh, persisted medical history and completed-record protection passed.
-- Previous browser testing exercised patient/doctor creation and editing, appointment scheduling/completion, medical-record creation/editing, notification creation/read state and all four role views. The 25-check integration run in `frontend-verification.json` additionally verified protected requests, draft/deletion workflows and MySQL persistence. Those checks were performed on explicitly fictional test fixtures during the initial frontend implementation.
+- Previous browser testing exercised patient/doctor creation and editing, appointment scheduling/completion, medical-record creation/editing, notification creation/read state and all four role views. The 25-check integration run in `frontend-verification.json` additionally verified protected requests, draft/deletion workflows and MySQL persistence. Those checks were performed on explicitly fictional test fixtures during the initial frontend implementation. The later appointment-policy update is verified separately in APPOINTMENT-POLICY.md.
 - CORS permits only configured exact origins. Local defaults are `http://localhost:5173` and `http://127.0.0.1:5173`; production has no default origins. Bearer headers are allowed, cross-origin cookies are disabled, and arbitrary origins receive no allow-origin header.
 
 The older backend report/PDF describes the earlier backend-only milestone; this guide documents the added frontend. Existing mutation-heavy backend suites (`test:e2e`, `test:permissions`, `test:mfa`) are intended for a disposable database and were not rerun against preserved records in this continuation. Wait a minute between rapid repeated smoke-test runs to avoid the existing login throttle.

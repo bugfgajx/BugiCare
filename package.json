@@ -14,6 +14,7 @@
     "db:seed": "ts-node database/seed.ts",
     "test": "node --test test/*.test.cjs",
     "test:frontend": "node test/frontend-smoke.cjs",
+    "test:appointments": "node test/appointment-policy.e2e.cjs",
     "test:e2e": "node test/e2e.cjs",
     "test:permissions": "node test/lab-permissions.e2e.cjs",
     "test:mfa": "node test/mfa.e2e.cjs",

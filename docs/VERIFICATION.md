@@ -34,3 +34,8 @@ The final-project PDF has not been directly reviewed. No GitHub push, recorded v
 ## Frontend continuation
 
 The React/Vite frontend is now implemented. See FRONTEND.md, frontend-verification.json and frontend-smoke-results.json for browser workflows and 35 read-only integration checks. The backend and frontend compile, and all six backend unit tests pass.
+
+
+## Appointment validation and cancellation
+
+See APPOINTMENT-POLICY.md for the latest verification: 51 policy integration checks, 9 unit tests, 97 original API checks, 50 Lab 06 checks, 21 MFA checks, 4 HTTPS checks, 35 read-only smoke checks, and both Postman collections passed. Existing-data fingerprints matched across the third migration; fresh migration and schema import match. Mutation suites used an isolated fictional database.

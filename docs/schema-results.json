@@ -1,7 +1,7 @@
 {
-  "executedAt": "2026-11-21T11:56:04.858Z",
+  "executedAt": "2026-11-22T05:44:08.182Z",
   "passed": true,
-  "freshMigrations": 2,
+  "freshMigrations": 3,
   "independentSqlImport": true,
   "columnDefinitionsMatch": true
 }

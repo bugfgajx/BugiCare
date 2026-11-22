@@ -14,7 +14,7 @@ Five original domain tables, their field types/lengths, seven relationships, the
 - Public /patients preserves profile-only registration; /auth/register is the additional atomic profile-plus-account flow. Existing profile emails cannot be used to claim an account.
 - Optional TOTP MFA implements Lab 06's second-factor measure. HTTPS is configurable and required in production; local development can use loopback HTTP.
 - All collection endpoints paginate. Appointment creation accepts only Scheduled as an optional initial status.
-- Draft records may be corrected/deleted until the appointment is Completed. Completed history is immutable. Rescheduling is cancel plus new booking.
+- Draft records may be corrected/deleted until the appointment is Completed. Completed history is immutable. Rescheduling now uses a validated PATCH action; late patient rescheduling is restricted to prevent bypassing cancellation review. See APPOINTMENT-POLICY.md.
 - Deleting a cancelled appointment removes its dependent reminders transactionally only when it has no clinical record. Other references use RESTRICT.
 
 ## Additional conventions and limits

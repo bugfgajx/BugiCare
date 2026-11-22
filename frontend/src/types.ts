@@ -38,7 +38,19 @@ export interface Appointment {
   appointmentDate: string;
   appointmentTime: string;
   reason: string;
-  status: "Scheduled" | "Completed" | "Cancelled";
+  status: "Scheduled" | "CancelRequested" | "Completed" | "Cancelled";
+  cancellationRequest: {
+    reason: string;
+    emergency: boolean;
+    requestedBy: number;
+    requestedAt: string;
+  } | null;
+  cancellationDecision: {
+    decision: string;
+    reason: string;
+    performedBy: number;
+    performedAt: string;
+  } | null;
 }
 export interface MedicalRecord {
   recordId: number;

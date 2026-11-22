@@ -1,0 +1,37 @@
+{
+  "executedAt": "2026-11-22T01:20:37.563Z",
+  "passed": true,
+  "rerun": "No pending migrations",
+  "existingRows": [
+    {
+      "table": "Patient",
+      "rows": 15,
+      "unchanged": true
+    },
+    {
+      "table": "Doctor",
+      "rows": 5,
+      "unchanged": true
+    },
+    {
+      "table": "Appointment",
+      "rows": 15,
+      "unchanged": true
+    },
+    {
+      "table": "MedicalRecord",
+      "rows": 7,
+      "unchanged": true
+    },
+    {
+      "table": "Notification",
+      "rows": 23,
+      "unchanged": true
+    },
+    {
+      "table": "UserAccount",
+      "rows": 27,
+      "unchanged": true
+    }
+  ]
+}

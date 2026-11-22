@@ -5,6 +5,8 @@ import { api } from "./api";
 import { useAction, useResource } from "./hooks";
 import { roleLabel, type Page, type Appointment, type Role } from "./types";
 import "./style.css";
+import { AppointmentActions } from "./appointment-actions";
+import { clinicNow, validateBooking } from "./clinic-time";
 
 type Row = Record<string, any>;
 type Field = {
@@ -99,6 +101,14 @@ function Fields({
               }
               type={f.type || "text"}
               required={!f.optional}
+              min={
+                f.key === "appointmentDate"
+                  ? clinicNow().date
+                  : f.key === "appointmentTime" &&
+                      values.appointmentDate === clinicNow().date
+                    ? clinicNow().time
+                    : undefined
+              }
               maxLength={f.max}
               minLength={f.key === "password" ? 12 : undefined}
               max={
@@ -433,11 +443,12 @@ function Editor({
     entity !== "medical-records" ||
     !row ||
     existing.data?.status === "Scheduled";
-  const selectionReady = entity === "appointments"
-    ? !!v.doctorId && (user!.role === "Patient" || !!v.patientId)
-    : ((entity === "medical-records" && !row) || entity === "notifications")
-      ? !!appointment
-      : true;
+  const selectionReady =
+    entity === "appointments"
+      ? !!v.doctorId && (user!.role === "Patient" || !!v.patientId)
+      : (entity === "medical-records" && !row) || entity === "notifications"
+        ? !!appointment
+        : true;
   async function submit() {
     let body: Row = { ...v };
     if (entity === "appointments")
@@ -464,6 +475,8 @@ function Editor({
         notificationType: "InApp",
       };
     const ok = await action.run(async () => {
+      if (entity === "appointments")
+        validateBooking(v.appointmentDate, v.appointmentTime);
       await api(`/${entity}${row ? "/" + row[c.id] : ""}`, {
         method: row ? (entity === "doctors" ? "PUT" : "PATCH") : "POST",
         body,
@@ -513,7 +526,7 @@ function Editor({
                   },
                   {
                     key: "appointmentTime",
-                    label: "Appointment time",
+                    label: "Appointment time (Asia/Manila)",
                     type: "time",
                   },
                   { key: "reason", label: "Reason", max: 255 },
@@ -545,7 +558,9 @@ function Editor({
             />
           )}
           {editable && (
-            <button type="submit" disabled={!selectionReady}>{action.busy ? "Saving…" : "Save"}</button>
+            <button type="submit" disabled={!selectionReady}>
+              {action.busy ? "Saving…" : "Save"}
+            </button>
           )}
         </fieldset>
         {entity === "medical-records" && row && (
@@ -557,7 +572,13 @@ function Editor({
             {existing.loading ? (
               <p role="status">Checking appointment status…</p>
             ) : existing.error ? (
-              <button type="button" className="secondary" onClick={existing.reload}>Retry status check</button>
+              <button
+                type="button"
+                className="secondary"
+                onClick={existing.reload}
+              >
+                Retry status check
+              </button>
             ) : !editable ? (
               <p>This completed record is read-only.</p>
             ) : (
@@ -673,7 +694,7 @@ function Listing({ entity }: { entity: Entity }) {
           <h1>{c.title}</h1>
           <p>
             {entity === "appointments"
-              ? "Schedule a visit and manage its status. To reschedule, cancel and book again."
+              ? "Clinic time: Asia/Manila (PHT, UTC+08:00). Late cancellation requests keep the slot reserved until approval."
               : entity === "medical-records"
                 ? "Your assigned patients’ records. Completed records are read-only."
                 : entity === "notifications"
@@ -705,9 +726,11 @@ function Listing({ entity }: { entity: Entity }) {
               }}
             >
               <option value="">All statuses</option>
-              {["Scheduled", "Completed", "Cancelled"].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
+              {["Scheduled", "CancelRequested", "Completed", "Cancelled"].map(
+                (s) => (
+                  <option key={s}>{s}</option>
+                ),
+              )}
             </select>
           </label>
         )}
@@ -774,30 +797,29 @@ function Listing({ entity }: { entity: Entity }) {
                               View / edit
                             </button>
                           )}
+                          {entity === "appointments" && (
+                            <AppointmentActions
+                              row={row as Appointment}
+                              refresh={() => {
+                                action.run(
+                                  async () => r.reload(),
+                                  "Appointment updated successfully.",
+                                );
+                              }}
+                            />
+                          )}
                           {entity === "appointments" &&
-                            row.status === "Scheduled" && (
-                              <>
-                                <button
-                                  className="secondary"
-                                  disabled={action.busy}
-                                  onClick={() =>
-                                    update(row, { status: "Cancelled" })
-                                  }
-                                >
-                                  Cancel
-                                </button>
-                                {role !== "Patient" && (
-                                  <button
-                                    className="secondary"
-                                    disabled={action.busy}
-                                    onClick={() =>
-                                      update(row, { status: "Completed" })
-                                    }
-                                  >
-                                    Complete
-                                  </button>
-                                )}
-                              </>
+                            row.status === "Scheduled" &&
+                            role !== "Patient" && (
+                              <button
+                                className="secondary"
+                                disabled={action.busy}
+                                onClick={() =>
+                                  update(row, { status: "Completed" })
+                                }
+                              >
+                                Complete
+                              </button>
                             )}
                           {entity === "notifications" &&
                             role === "Patient" &&

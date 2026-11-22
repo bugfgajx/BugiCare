@@ -1,5 +1,5 @@
 -- BugiCare: final Labs 03–06 aligned schema. Import into an EMPTY MySQL 8.0.16+ database.
--- Includes both migration ledger entries. Seed separately with npm run db:seed.
+-- Includes all three migration ledger entries. Seed separately with npm run db:seed.
 
 CREATE TABLE `Patient` (
   `PatientID` int NOT NULL AUTO_INCREMENT,
@@ -33,13 +33,15 @@ CREATE TABLE `Appointment` (
   `AppointmentTime` time NOT NULL,
   `Reason` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `Status` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ActiveSlot` tinyint GENERATED ALWAYS AS ((case when (`Status` = _utf8mb4'Scheduled') then 1 else NULL end)) STORED,
+  `ActiveSlot` tinyint GENERATED ALWAYS AS ((case when (`Status` in (_utf8mb4'Scheduled',_utf8mb4'CancelRequested')) then 1 else NULL end)) STORED,
+  `CancellationRequest` json DEFAULT NULL,
+  `CancellationDecision` json DEFAULT NULL,
   PRIMARY KEY (`AppointmentID`),
   UNIQUE KEY `UQ_Doctor_ActiveSlot` (`DoctorID`,`AppointmentDate`,`AppointmentTime`,`ActiveSlot`),
   KEY `FK_Appointment_PatientID` (`PatientID`),
   CONSTRAINT `FK_Appointment_DoctorID` FOREIGN KEY (`DoctorID`) REFERENCES `Doctor` (`DoctorID`) ON DELETE RESTRICT,
   CONSTRAINT `FK_Appointment_PatientID` FOREIGN KEY (`PatientID`) REFERENCES `Patient` (`PatientID`) ON DELETE RESTRICT,
-  CONSTRAINT `CK_Appointment_Status` CHECK ((`Status` in (_utf8mb4'Scheduled',_utf8mb4'Completed',_utf8mb4'Cancelled')))
+  CONSTRAINT `CK_Appointment_Status` CHECK ((`Status` in (_utf8mb4'Scheduled',_utf8mb4'CancelRequested',_utf8mb4'Cancelled',_utf8mb4'Completed')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `MedicalRecord` (
@@ -98,6 +100,22 @@ CREATE TABLE `UserAccount` (
   CONSTRAINT `CK_Account_RoleLink` CHECK ((((`Role` = _utf8mb4'Patient') and (`PatientID` is not null) and (`DoctorID` is null)) or ((`Role` = _utf8mb4'Dentist') and (`DoctorID` is not null) and (`PatientID` is null)) or ((`Role` in (_utf8mb4'Admin',_utf8mb4'Receptionist')) and (`PatientID` is null) and (`DoctorID` is null))))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE `AppointmentAction` (
+  `ActionID` int NOT NULL AUTO_INCREMENT,
+  `AppointmentID` int DEFAULT NULL,
+  `OriginalAppointmentID` int NOT NULL,
+  `ActorUserID` int NOT NULL,
+  `Action` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `Reason` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `IsEmergency` tinyint(1) NOT NULL DEFAULT '0',
+  `PerformedAt` datetime(3) NOT NULL,
+  `Details` json NOT NULL,
+  PRIMARY KEY (`ActionID`),
+  KEY `IX_AppointmentAction_Original` (`OriginalAppointmentID`),
+  KEY `FK_AppointmentAction_Appointment` (`AppointmentID`),
+  CONSTRAINT `FK_AppointmentAction_Appointment` FOREIGN KEY (`AppointmentID`) REFERENCES `Appointment` (`AppointmentID`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 CREATE TABLE `migrations` (
   `id` int NOT NULL AUTO_INCREMENT,
   `timestamp` bigint NOT NULL,
@@ -107,3 +125,4 @@ CREATE TABLE `migrations` (
 
 INSERT INTO migrations(timestamp,name) VALUES (1795219200000,'InitialSchema1795219200000');
 INSERT INTO migrations(timestamp,name) VALUES (1795305600000,'LabAlignment1795305600000');
+INSERT INTO migrations(timestamp,name) VALUES (1795392000000,'AppointmentPolicy1795392000000');

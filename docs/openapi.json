@@ -1253,12 +1253,36 @@
         "type": "object",
         "properties": {
           "status": {
+            "type": "string",
+            "enum": [
+              "Scheduled",
+              "Completed",
+              "Cancelled",
+              "CancelRequested"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "reschedule",
+              "approveCancellation",
+              "rejectCancellation"
+            ]
+          },
+          "cancellationReason": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "emergency": {
+            "type": "boolean"
+          },
+          "appointmentDate": {
+            "type": "string"
+          },
+          "appointmentTime": {
             "type": "string"
           }
-        },
-        "required": [
-          "status"
-        ]
+        }
       },
       "MedicalRecordDto": {
         "type": "object",

@@ -1,6 +1,6 @@
 # Database field dictionary
 
-Generated from the aligned MySQL schema. Original five tables/columns retained; authentication, MFA and IsRead additions are documented in LAB-ALIGNMENT.md.
+Generated from the aligned MySQL schema. Original five tables/columns retained; authentication, MFA and IsRead additions are documented in LAB-ALIGNMENT.md; cancellation JSON and audit fields are documented in APPOINTMENT-POLICY.md.
 
 | Table | Column | SQL type | Nullable | Key |
 | --- | --- | --- | --- | --- |
@@ -12,6 +12,17 @@ Generated from the aligned MySQL schema. Original five tables/columns retained; 
 | appointment | Reason | varchar(255) | NO | - |
 | appointment | Status | varchar(20) | NO | - |
 | appointment | ActiveSlot | tinyint | YES | - |
+| appointment | CancellationRequest | json | YES | - |
+| appointment | CancellationDecision | json | YES | - |
+| appointmentaction | ActionID | int | NO | PRI |
+| appointmentaction | AppointmentID | int | YES | MUL |
+| appointmentaction | OriginalAppointmentID | int | NO | MUL |
+| appointmentaction | ActorUserID | int | NO | - |
+| appointmentaction | Action | varchar(30) | NO | - |
+| appointmentaction | Reason | varchar(255) | NO | - |
+| appointmentaction | IsEmergency | tinyint(1) | NO | - |
+| appointmentaction | PerformedAt | datetime(3) | NO | - |
+| appointmentaction | Details | json | NO | - |
 | doctor | DoctorID | int | NO | PRI |
 | doctor | FirstName | varchar(50) | NO | - |
 | doctor | LastName | varchar(50) | NO | - |

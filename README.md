@@ -120,3 +120,8 @@ GitHub repository: **[ADD YOUR GITHUB REPOSITORY URL]**
 Video: **[ADD YOUR VIDEO URL]**
 
 No GitHub upload has been performed. Incremental local commits identify the project assistant as author. Review and understand the implementation before your individual defense.
+
+
+## Appointment policy update
+
+Future-only Asia/Manila booking/rescheduling, 24-hour patient cancellation rules, emergency requests, staff review, audit history and patient notifications are implemented. The third migration is additive and preserves existing rows. See [policy, migration and testing guide](docs/APPOINTMENT-POLICY.md). All 35 routes and the original automated security suites remain working.
