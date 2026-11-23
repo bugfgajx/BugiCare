@@ -11,3 +11,13 @@ certs/
 *.pem
 postman/*.private.json
 database/*private*
+
+# Local Postman data
+.postman/
+postman/globals/
+
+# Private database exports
+*.private.sql
+
+# Accidental local files
+-files
